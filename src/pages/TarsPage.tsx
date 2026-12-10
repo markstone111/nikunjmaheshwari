@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mic, Square, Zap, HardDrive } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import ChatMarkdown from '../components/ChatMarkdown';
 
 interface ChatMessage {
   id: string;
@@ -341,9 +342,13 @@ export default function TarsPage() {
                  <div className="text-xs font-black mb-2 opacity-50 uppercase">
                     {msg.role === 'user' ? 'YOU \\\\' : `${msg.senderMode || mode} \\\\`}
                  </div>
-                 <p className="whitespace-pre-wrap font-bold text-[1.05rem] leading-relaxed">
-                   {msg.content}
-                 </p>
+                 {msg.role === 'user' ? (
+                   <p className="whitespace-pre-wrap font-bold text-[1.02rem] leading-relaxed">
+                     {msg.content}
+                   </p>
+                 ) : (
+                   <ChatMarkdown content={msg.content} />
+                 )}
                </div>
              </motion.div>
           ))}
