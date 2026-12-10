@@ -7,6 +7,35 @@ interface ChatMessage {
   id: string;
   role: 'user' | 'model';
   content: string;
+  senderMode?: 'TARS' | 'CASE';
+}
+
+interface SpeechRecognitionInstance {
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((event: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
+
+interface WindowWithSpeech extends Window {
+  SpeechRecognition?: SpeechRecognitionConstructor;
+  webkitSpeechRecognition?: SpeechRecognitionConstructor;
+}
+
+interface TarsApiPayload {
+  response?: string;
+  error?: string;
+  remaining?: number;
+  delta?: string;
+  meta?: {
+    remaining?: number;
+    model?: string;
+  };
 }
 
 export default function TarsPage() {
@@ -16,7 +45,7 @@ export default function TarsPage() {
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {
+      } catch {
         console.error("Failed to parse history");
       }
     }
@@ -37,7 +66,7 @@ export default function TarsPage() {
   const [speechError, setSpeechError] = useState<string | null>(null);
   
   const chatEndRef = useRef<HTMLDivElement>(null);
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -59,19 +88,20 @@ export default function TarsPage() {
 
   // Robust Speech Recognition Initialization
   useEffect(() => {
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const speechWin = window as WindowWithSpeech;
+    const SpeechRecognition = speechWin.SpeechRecognition || speechWin.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
       recognition.continuous = false;
       recognition.interimResults = false;
       
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
         setInputValue(prev => prev + (prev.endsWith(' ') ? '' : ' ') + transcript);
         setIsRecording(false);
       };
 
-      recognition.onerror = (event: any) => {
+      recognition.onerror = (event) => {
         console.error("Speech Rec Error:", event.error);
         setSpeechError("Microphone access denied or unsupported.");
         setIsRecording(false);
@@ -89,34 +119,10 @@ export default function TarsPage() {
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
-  
+
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
-
-  // Speech Recognition Setup
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition: any = null;
-  
-  if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    
-    recognition.onresult = (event: any) => {
-      const transcript = event.results[0][0].transcript;
-      setInputValue(prev => prev + ' ' + transcript);
-      setIsRecording(false);
-    };
-
-    recognition.onerror = () => {
-      setIsRecording(false);
-    };
-    
-    recognition.onend = () => {
-      setIsRecording(false);
-    };
-  }
 
   const toggleRecording = () => {
     if (!recognitionRef.current) {
@@ -156,7 +162,17 @@ export default function TarsPage() {
     setIsLoading(true);
 
     try {
-      // Send to our Vercel Serverless Function
+      // Send only valid prior conversation turns (exclude greeting & previous error banners)
+      const validHistory = messages
+        .slice(1)
+        .filter(
+          (m) =>
+            !m.content.startsWith('SYSTEM ERROR:') &&
+            !m.content.startsWith('CRITICAL FAILURE.')
+        )
+        .slice(-10);
+
+      // Send to our Vercel Edge Function with streaming enabled
       const response = await fetch('/api/tars', {
         method: 'POST',
         headers: {
@@ -165,35 +181,107 @@ export default function TarsPage() {
         body: JSON.stringify({
           message: trimmedMessage,
           mode: mode,
-          history: messages.slice(1) // exclude initial greeting from strict history structure
+          history: validHistory,
+          stream: true,
         }),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+
+      if (response.ok && contentType.includes('text/event-stream') && response.body) {
+        const remainingHeader = response.headers.get('x-ratelimit-remaining');
+        if (remainingHeader !== null && !Number.isNaN(Number(remainingHeader))) {
+          setRateLimitRemaining(Number(remainingHeader));
+        }
+
+        const assistantId = (Date.now() + 1).toString();
+        setMessages(prev => [...prev, {
+          id: assistantId,
+          role: 'model',
+          senderMode: mode,
+          content: ''
+        }]);
+        setIsLoading(false);
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let accumulated = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          let newlineIdx: number;
+          while ((newlineIdx = buffer.indexOf('\n')) !== -1) {
+            const line = buffer.slice(0, newlineIdx).trim();
+            buffer = buffer.slice(newlineIdx + 1);
+            if (!line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+
+            try {
+              const parsed = JSON.parse(payload) as TarsApiPayload;
+              if (parsed.meta?.remaining !== undefined) {
+                setRateLimitRemaining(parsed.meta.remaining);
+              }
+              if (parsed.delta) {
+                accumulated += parsed.delta;
+                setMessages(prev =>
+                  prev.map(m => (m.id === assistantId ? { ...m, content: accumulated } : m))
+                );
+              }
+            } catch {
+              // Ignore malformed SSE chunk
+            }
+          }
+        }
+
+        if (!accumulated.trim()) {
+          setMessages(prev =>
+            prev.map(m =>
+              m.id === assistantId ? { ...m, content: 'CONNECTION LOST.' } : m
+            )
+          );
+        }
+        return;
+      }
+
+      const rawText = await response.text();
+      let data: TarsApiPayload = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as TarsApiPayload) : {};
+      } catch {
+        data = { error: rawText?.slice(0, 200) || `HTTP ${response.status} ${response.statusText}` };
+      }
 
       // Read Vercel KV rate limit data if provided
       if (data.remaining !== undefined) {
         setRateLimitRemaining(data.remaining);
       }
 
-      if (response.ok) {
+      if (response.ok && data.response) {
         setMessages(prev => [...prev, {
           id: (Date.now() + 1).toString(),
           role: 'model',
+          senderMode: mode,
           content: data.response
         }]);
       } else {
         setMessages(prev => [...prev, {
           id: (Date.now() + 1).toString(),
           role: 'model',
-          content: `SYSTEM ERROR: ${data.error || 'Unknown network failure.'}`
+          senderMode: mode,
+          content: `SYSTEM ERROR: ${data.error || `HTTP ${response.status} ${response.statusText}`}`
         }]);
       }
 
-    } catch (error) {
+    } catch {
       setMessages(prev => [...prev, {
         id: (Date.now() + 1).toString(),
         role: 'model',
+        senderMode: mode,
         content: "CRITICAL FAILURE. BACKEND OFFLINE."
       }]);
     } finally {
@@ -251,7 +339,7 @@ export default function TarsPage() {
                     : 'bg-white dark:bg-tars-dark dark:text-brutal-green dark:shadow-[4px_4px_0_rgba(74,222,128,1)]'}
                `}>
                  <div className="text-xs font-black mb-2 opacity-50 uppercase">
-                    {msg.role === 'user' ? 'YOU \\\\' : mode + ' \\\\'}
+                    {msg.role === 'user' ? 'YOU \\\\' : `${msg.senderMode || mode} \\\\`}
                  </div>
                  <p className="whitespace-pre-wrap font-bold text-[1.05rem] leading-relaxed">
                    {msg.content}
