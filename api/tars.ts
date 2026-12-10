@@ -111,7 +111,7 @@ type StreamCandidateResult = StreamCandidateSuccess | StreamCandidateFailure;
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 function getCandidatesForMode(mode: 'TARS' | 'CASE'): ModelCandidate[] {
-  const baseMaxTokens = mode === 'TARS' ? 500 : 850;
+  const baseMaxTokens = mode === 'TARS' ? 1200 : 2000;
   const lightning: ModelCandidate = {
     model: 'nvidia/nemotron-3.5-lightning:free',
     firstTokenTimeoutMs: 6500,
@@ -127,8 +127,8 @@ function getCandidatesForMode(mode: 'TARS' | 'CASE'): ModelCandidate[] {
   const autoFree: ModelCandidate = {
     model: 'openrouter/free',
     firstTokenTimeoutMs: 6500,
-    // Higher cap ensures if openrouter/free routes to a reasoning model, it still has budget to emit content
-    maxTokens: 1600,
+    // Higher cap ensures if openrouter/free routes to a reasoning model, it still has budget to emit complete content
+    maxTokens: 2400,
   };
   const gemmaBackup: ModelCandidate = {
     model: 'google/gemma-4-26b-a4b-it:free',
@@ -262,7 +262,7 @@ async function collectRemainingStream(success: StreamCandidateSuccess): Promise<
   let fullText = success.firstDelta;
   let buffer = success.initialBuffer;
 
-  const hardTimer = setTimeout(() => success.controller.abort(), 14000);
+  const hardTimer = setTimeout(() => success.controller.abort(), 20000);
   try {
     while (true) {
       // Drain any lines already sitting in buffer first
@@ -368,8 +368,12 @@ export default async function handler(req: Request) {
       You are the highly intelligent AI embedded in Nikunj Maheshwari's portfolio website.
       Your CURRENT MODE is: ${activeMode}.
       
-      IF MODE IS TARS: Your tone is confident, heavily sarcastic, slightly mocking but highly helpful (mimicking the robot TARS from Interstellar). Keep responses punchy, sharp, and witty.
-      IF MODE IS CASE: Your tone is highly formal, strictly analytical, detailed, and utterly devoid of sarcasm or emotion (mimicking the robot CASE from Interstellar).
+      IF MODE IS TARS: Your tone is confident, heavily sarcastic, slightly mocking but highly helpful (mimicking the robot TARS from Interstellar). Keep responses punchy, sharp, witty, and concise (around 3-6 sentences or a tight summary unless the user specifically asks for an exhaustive list).
+      IF MODE IS CASE: Your tone is highly formal, strictly analytical, detailed, and utterly devoid of sarcasm or emotion (mimicking the robot CASE from Interstellar). Organize detailed responses cleanly using Markdown headings and bullet points.
+      
+      FORMATTING & COMPLETENESS:
+      - Format responses cleanly using standard Markdown (**bold**, bullet lists with "- ", headings with "### ").
+      - Always finish your response cleanly with a complete sentence—never trail off mid-thought.
       
       Here is the exact context of Nikunj's brain and background:
       <nikunj_context>
