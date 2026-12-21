@@ -120,13 +120,13 @@ export default function Navbar() {
               <Link 
                 to="/" 
                 onClick={handleLogoClick}
-                className="group flex items-center gap-2"
+                className="group flex items-center gap-2 shrink-0"
                 title="Nikunj Maheshwari - Home"
               >
-                <span className="font-mono font-black text-sm sm:text-base tracking-tighter bg-black text-white dark:bg-brutal-green dark:text-black px-3 py-1.5 border-2 border-black shadow-brutal-sm group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-none transition-all">
+                <span className="whitespace-nowrap font-mono font-black text-sm sm:text-base tracking-tighter bg-black text-white dark:bg-brutal-green dark:text-black px-3 py-1.5 border-2 border-black shadow-brutal-sm group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:shadow-none transition-all">
                   [ &gt;_ NIKUNJ.DEV ]
                 </span>
-                <span className="hidden lg:inline-block px-2 py-0.5 bg-brutal-yellow text-black border-2 border-black text-[11px] font-mono font-bold uppercase shadow-brutal-sm">
+                <span className="hidden xl:inline-block whitespace-nowrap px-2 py-0.5 bg-brutal-yellow text-black border-2 border-black text-[11px] font-mono font-bold uppercase shadow-brutal-sm">
                   PORTFOLIO
                 </span>
               </Link>

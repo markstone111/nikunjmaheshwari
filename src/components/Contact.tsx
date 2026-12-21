@@ -33,7 +33,7 @@ export default function Contact() {
     );
 
     // Open user's email client
-    window.open(`mailto:contact@nikunjmaheshwari.xyz?subject=${subject}&body=${body}`, '_blank');
+    window.open(`mailto:nikunjnehu@gmail.com?subject=${subject}&body=${body}`, '_blank');
     setSubmitted(true);
   };
 
@@ -97,7 +97,7 @@ export default function Contact() {
 
               {/* Email Card */}
               <a
-                href="mailto:contact@nikunjmaheshwari.xyz"
+                href="mailto:nikunjnehu@gmail.com"
                 className="group flex items-center gap-4 border-3 border-black bg-white dark:bg-tars-dark p-4 shadow-brutal hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all block"
               >
                 <div className="w-12 h-12 rounded-none bg-brutal-green border-2 border-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -106,7 +106,7 @@ export default function Contact() {
                 <div className="overflow-hidden">
                   <h3 className="text-base font-black dark:text-white uppercase">Email</h3>
                   <p className="text-gray-800 dark:text-gray-300 font-bold text-sm truncate">
-                    contact@nikunjmaheshwari.xyz
+                    nikunjnehu@gmail.com
                   </p>
                 </div>
               </a>

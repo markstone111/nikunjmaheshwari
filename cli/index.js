@@ -116,7 +116,7 @@ if (command === 'projects') {
   console.log("https://drive.google.com/file/d/1D--DFjIA2_KUhsAAtP9jfRqZZqohmiJT/view\n");
 } else if (command === 'contact') {
   console.log("\nConnect with Nikunj:");
-  console.log("Email:    contact@nikunjmaheshwari.xyz");
+  console.log("Email:    nikunjnehu@gmail.com");
   console.log("GitHub:   https://github.com/markstone111");
   console.log("LinkedIn: https://www.linkedin.com/in/nikunjm111/");
   console.log("Website:  https://nikunjmaheshwari.in\n");

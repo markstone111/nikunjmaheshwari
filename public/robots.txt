@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nikunjmaheshwari.xyz/sitemap.xml
+Sitemap: https://nikunjmaheshwari.in/sitemap.xml

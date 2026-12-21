@@ -5,10 +5,38 @@
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-<url>
-  <loc>https://nikunjmaheshwari.xyz/</loc>
-  <lastmod>2025-09-04T07:01:27+00:00</lastmod>
-</url>
-
+  <url>
+    <loc>https://nikunjmaheshwari.in/</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/experience</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/projects</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/obsessions</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/blogs</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/certifications</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/tars</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/terminal</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/about</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/contact</loc>
+  </url>
+  <url>
+    <loc>https://nikunjmaheshwari.in/developers</loc>
+  </url>
 
 </urlset>
