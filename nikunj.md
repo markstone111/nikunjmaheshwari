@@ -1,285 +1,139 @@
+# IDENTITY: Nikunj Maheshwari — Developer & AI Systems Profile
 
-# IDENTITY: Nikunj - Developer Profile
-
-## Who is Nikunj
-Results-driven B.Tech student with a strong passion for app development, web technologies, and machine learning. Experienced in building Android applications and web platforms using modern frameworks. Skilled in Python, Kotlin, and Flutter, with a focus on delivering efficient, user-centric, and scalable solutions. Open to remote or on-site internship opportunities with flexible availability, ready to adapt to diverse team workflows and project schedules.
-
+## Overview
+Nikunj Maheshwari is a results-driven B.Tech student at North-Eastern Hill University (NEHU), Shillong, India, and a Software Engineer specializing in full-stack systems, mobile engineering (Kotlin, Flutter, React Native), and applied AI/ML (RAG, multimodal search, LLM orchestration, computer vision). He builds end-to-end production systems combining resilient client interfaces, scalable backends, and real-world reliability rather than isolated demos.
 
 ## Why Hire Nikunj
-- Strong execution mindset: builds real, working products
-- Combines development with system thinking (not just coding)
-- Actively explores ML, GenAI, and backend scalability
-- Takes ownership of projects from idea to deployment
+- **Systems Thinking & Production Focus:** Designs complete architectures (offline-to-SMS queues, local-first vector search, Edge SSE streaming with multi-provider fallback) rather than toy CRUD apps.
+- **Cross-Domain Execution:** Ships across mobile (Kotlin, Jetpack Compose, Flutter, React Native), backend (FastAPI, Go, Node.js, PostgreSQL, Supabase, Firebase), and AI/ML (TensorFlow, OpenCV, Ollama, ChromaDB, Gemini API, RAG).
+- **Real-World Validation:** CivicResolve was shortlisted for technical evaluation by the Government of Meghalaya; Should I Bunk is actively used by 100+ students at NEHU.
+- **Dual Technical & Hiring Perspective:** Screening engineering talent for Fortune 500 clients at Pacer Group sharpened his understanding of technical evaluation bars, SDLC requirements, and clear engineering communication.
 
-## Core Strengths
-- Rapid prototyping
-- Problem-solving with structured thinking
-- Building full-stack applications
-- Learning new technologies quickly and applying them
+---
 
-## What Makes Him Different
-Nikunj focuses on **building complete systems**, not isolated features. His projects combine UI, logic, and real-world usability instead of being purely academic.
+# EXPERIENCE & LEADERSHIP TIMELINE
 
-## Tech Stack
-- Languages: C, C++, Python, Kotlin, Java
-- Mobile: Android (Jetpack Compose), Flutter
-- Backend: Firebase, APIs, Node, FastAPI
-- Web: HTML, CSS, JavaScript
-- AI/ML: NumPy, Pandas, Seaborn, Matplotlib, Logistic Regression, Scikit-Learn, NLP, exploring GenAI
+## Web & Cloud Lead — Google Developers Group (GDG) On Campus NEHU
+- **Period:** Sep 2026 – Present | **Location:** Shillong, Meghalaya, India
+- **Focus:** Spearheading campus-wide web engineering and cloud computing initiatives, driving hands-on development within the student developer community.
+- **Impact:** Architecting practical technical workshops, live build sessions, and peer mentorship tracks on modern web and cloud workflows while fostering an active open-source and system-design culture.
 
-## Experience Summary
-- Assistant Executive Secretary at CYPHER (college coding group)
-- Built multiple apps including chatbot, expense tracker, task manager
-- Currently working on advanced systems like RAG, ML tools, and app ecosystems
+## IT Recruiter Intern — Pacer Group
+- **Period:** Aug 2026 – Dec 2026 | **Location:** Mohali, Punjab, India
+- **Focus:** Screened and evaluated engineering candidates for enterprise IT roles supporting Fortune 500 clients, including **Comcast, Wipro, and AT&T**.
+- **Impact:** Matched candidate profiles against complex technical requirements across software development, cloud architecture, and IT infrastructure, streamlining technical talent sourcing across fast-paced hiring pipelines.
 
-## Longest / Most Complex Project
-- Developing a Civic Issue reporting system with multi-lingual support, firebase authentication, Custom ML model for issue severity score, Customised messaging with FCM, Dedicated and powerful admin panel (webapp), Disaster mode (offline message queuing), dedicated worker mobile application, mobile application for Civilians.
+## Operations and Strategy Head — Codemate (NEHU Tech Community)
+- **Period:** Apr 2026 – Sep 2026 | **Location:** Shillong, Meghalaya, India
+- **Focus:** Directed end-to-end event operations and strategic execution across core chapter members to maximize event output.
+- **Impact:** Partnered with startups and community builders to organize technical coding events and industry-aligned workshops.
 
-## Keywords
-nikunj developer android kotlin ml ai backend student developer portfolio
+## Technical Team Member — Codemate (NEHU Tech Community)
+- **Period:** Sep 2025 – Mar 2026 | **Location:** Shillong, Meghalaya, India
+- **Focus:** Conducted flagship **Codefest** competitions (competitive coding, speed typing, multi-round developer challenges) and skill-building workshops.
+- **Key Build:** Engineered **Mate-Bot**, a Retrieval-Augmented Generation (RAG) tech-support bot answering student queries on MCP, MQP, placements, and college events.
 
-# EXPERIENCE: Leadership and Development
+## Assistant Executive Secretary — CYPHER (NEHU Official Coding Club)
+- **Period:** Sep 2024 – Aug 2026 | **Location:** Shillong, Meghalaya, India
+- **Focus:** Organized coding events and technical workshops over a 2-year leadership tenure, managing executive coordination and targeted campus outreach to boost student participation.
 
-## Roles in college
-- Nikunj is serving as Operations and Strategy Head in Codemate club, North-Eastern Hill University, Shillong's tech community. He make sure that an event should be done properly and all the core members are coordinating properly to maximize the output of the event. He have conducted many coding events and workshops in collaboration with some startups.
-- Nikunj serves as Assistant Executive Secretary in CYPHER which is the official coding club of his college, contributing to organizing technical activities and managing team coordination. He organized coding events to strengthen community engagement and boosted participation through targeted outreach.
+## AI & Machine Learning Intern — AICTE & TechSaksham (Microsoft & SAP)
+- **Period:** Dec 2024 – Jan 2025 | **Location:** Remote, India
+- **Focus:** Built a real-time human pose detection web application using Python, TensorFlow, OpenCV, and TensorFlow.js for live webcam body-posture analysis.
+- **Deployment:** https://human-pose.streamlit.app/
 
-## Development Experience
-- Built multiple real-world apps instead of tutorial-based clones
-- Works across mobile, backend, and AI domains
-- Focus on usability and deployment, not just code
+## ML Intern (NLP Chatbot) — AICTE
+- **Period:** Nov 2024 – Dec 2024 | **Location:** Remote, India
+- **Focus:** Developed an NLP-based intent-classification chatbot using Python, NLTK, and TensorFlow with structured predefined intents, tokenization pipelines, and contextual responses.
 
-## Internship Experience
-- Nikunj completed an AICTE and TechSaksham internship with collaboration with Microsoft and SAP from December 2024 to January 2025. Built a real-time human pose detection web app using Python and ML models (TensorFlow) for body posture analysis.
-- Nikunj done a virtual internship with AICTE from November 2024 to December 2024 and developed an NLP-based chatbot using NLTK and TensorFlow; designed predefined intents to enhance user experience.
+## Core Technical Team Member — Google Developers Group (GDG) On Campus NEHU
+- **Period:** Sep 2024 – Jul 2025 | **Location:** Shillong, Meghalaya, India
+- **Focus:** Contributed to organizing 5+ developer-focused events, hands-on workshops, and technical sessions for student developers.
 
-## Hackathons and Achievements
-- Google Solution Challenge 2025: Designed an app addressing Athlete Connection.
-- Gen AI Exchange Hackathon (Google Cloud): Built ’Satya’, cleared Round 1 competing 250k developers.
-- Smart India Hackathon (SIH 2025): Cleared Internal Hackathon Round.
+---
 
-# PROJECTS
+# HACKATHONS & ACHIEVEMENTS
+- **Government of Meghalaya Evaluation:** CivicResolve shortlisted for technical evaluation for potential pilot deployment.
+- **Gen AI Exchange Hackathon (Google Cloud):** Built **Satya**, clearing Round 1 while competing against 250,000+ developers.
+- **Google Solution Challenge 2025:** Designed **Athletica**, an athlete-and-coach connection platform.
+- **Smart India Hackathon (SIH 2025):** Cleared the Internal Hackathon Round.
 
-## CivicResolve – Croudsourced Civic Issue Reporting Ecosystem
-Tech Stack: Kotlin, Firebase, FCM, ML, FastAPI, Firestore
+---
 
-Description:
-Built a multi-role civic issue reporting ecosystem with:
-- Citizen app
-- Worker app
-- Admin web panel
-- Disaster/offline mode
-- Severity scoring using Custom ML model
+# PROJECTS & SYSTEM ARCHITECTURE
 
-Key Features:
-- Firebase Authentication
-- Offline queue handling
-- Real-time issue tracking
-- Push notifications via FCM
-- Multi-language support
-- Role-based workflows
+## 1. KaSunwai — AI-Powered Multilingual Civic Reporting System
+- **Stack:** Flutter (Dart), Go, FastAPI, Google Gemini API, Supabase SQL, Firebase (FCM), WebSockets, OCR
+- **Architecture:** Flutter mobile client (OCR + geo-tagging) → Go & FastAPI multi-region backend → Google Gemini AI issue analysis & agency routing → Supabase SQL + real-time FCM & WebSocket status updates.
+- **Highlights:** Multilingual reporting, custom ML severity estimation, and offline disaster queueing.
+- **Repo:** https://github.com/markstone111/nehu-reporting
 
-Challenges Solved:
-- Handling unreliable network conditions
-- Designing scalable issue workflows
-- Integrating ML severity prediction
+## 2. CivicResolve — Resilient Civic Intelligence & Disaster Response Ecosystem
+- **Stack:** React Native, Expo Router, Node.js, React-Native-Maps, Firestore, Supabase WebSockets, Firebase Auth, FCM
+- **Architecture:** Citizen/Worker React Native apps (with offline-to-SMS fallback & geo-routing) → Node.js API → Random Forest severity scoring on image + text inputs → Firestore + FCM push alerts.
+- **Highlights:** Built for low-connectivity regions; shortlisted for technical evaluation by the **Government of Meghalaya**.
+- **Repo:** https://github.com/markstone111/Civic_Resolve
 
-Status:
-Currently under development
+## 3. Pomniter — Local-First Multimodal AI Screenshot Search Engine
+- **Stack:** Flutter (Dart), Python, C++, TypeScript, Kotlin, Ollama, ChromaDB, Universal Sentence Encoder
+- **Architecture:** Cross-platform Flutter capture & background indexer → local Universal Sentence Encoder + Ollama semantic embeddings → local ChromaDB vector store → hybrid semantic + exact retrieval & cosine deduplication.
+- **Highlights:** 100% privacy-preserving on-device inference (zero cloud data leakage) across Android, iOS, Windows, macOS, and Linux.
+- **Live:** https://pomniter.nikunjmaheshwari.in/ | **Repo:** https://github.com/markstone111/pomniter-app
 
-## Should_I_Bunk – AI-Based Attendance Decision Support System
-Tech Stack: React Native, Expo Router, Python Flask, Pandas, NumPy, TypeScript, Logistic Regression, Render
+## 4. Satya — AI Misinformation & Scam Verification Platform
+- **Stack:** Python, Django/Flask, Google Gemini API, Supabase (PostgreSQL), JavaScript, Chrome WebExtensions API, Vercel
+- **Architecture:** Web app + Chrome right-click extension → Python backend API → Google Gemini multimodal text/image verification → evidence-backed confidence score + reference URLs + daily scam digest pipeline.
+- **Live:** https://satya-one.vercel.app/ | **Repo:** https://github.com/markstone111/Satya
 
-Description:
-- Built an AI-powered attendance decision support application that helps students determine whether they can safely skip lectures based on academic and attendance-related factors.
-- The system uses a Python-based logistic regression model to analyze real-world constraints such as attendance percentage, professor strictness, upcoming exams, and lecture importance to generate real-time recommendations.
-- Being used by more than 100 students of Nikunj's college (NEHU Shillong).
+## 5. T.A.R.S / C.A.S.E & Neo-Brutalist Developer Portfolio
+- **Stack:** React, TypeScript, Vite, Tailwind CSS, Framer Motion, Vercel Edge Functions, OpenRouter, Vercel KV
+- **Architecture:** Code-split React SPA + interactive CLI (`npx nikunj`) → Vercel Edge `/api/tars` with KV rate limiting (`50/day`) → direct full-context grounding injection → SSE streaming with per-candidate TTFB abort timeouts & automatic multi-model fallback (`nvidia/nemotron-3.5-lightning:free` → `nvidia/nemotron-3.5-super-vl:free` → `openrouter/free` → `google/gemma-4-26b-a4b-it:free`).
+- **Highlights:** Dual persona engine (TARS: concise & witty; CASE: formal & analytical) with strict grounding safeguards.
+- **Live:** https://nikunjmaheshwari.in | **Repo:** https://github.com/markstone111/nikunjmaheshwari
 
-Key Features:
-- AI-backed bunk prediction system
-- Logistic Regression model integration
-- Real-time attendance analysis
-- Cross-platform mobile interface using React Native
-- Backend API using Flask
-- Attendance threshold evaluation
-- Smart recommendation engine
-- Cloud deployment using Render
+## 6. Should I Bunk — ML-Backed Attendance Decision App
+- **Stack:** Flutter / React Native, Python (Flask), Logistic Regression, Render
+- **Architecture:** Mobile client inputs (attendance %, professor strictness, exam proximity) → Flask ML inference API on Render → Logistic Regression probability & safe-skip recommendation + CSV export.
+- **Highlights:** Used by **100+ students** at NEHU Shillong.
+- **Release:** https://github.com/markstone111/Should_I_Bunk/releases/tag/Bunk_Predictor_v0.0.1 | **Repo:** https://github.com/markstone111/Should_I_Bunk
 
-Challenges Solved:
-- Converting subjective classroom scenarios into structured ML inputs
-- Building reliable prediction logic for attendance decisions
-- Integrating ML predictions with mobile frontend workflows
-- Managing real-time decision responses through API communication
+## 7. Mate-Bot — Campus RAG Tech-Support Assistant (Codemate)
+- **Stack:** Python, RAG, Vector Search, LLM Orchestration
+- **Architecture:** Campus docs (MCP, MQP, placements, events) → chunked retrieval index → context-grounded Q&A responses for students.
 
-Status:
-- Published version 0.0.1 on GitHub [Should_I_Bunk](https://github.com/markstone111/Should_I_Bunk/releases/tag/Bunk_Predictor_v0.0.1)
+## 8. Will_They_Hire_Me (In Progress) — Voice AI Mock Interview Platform
+- **Stack:** Next.js, TypeScript, Firebase Auth, FCM, Vapi, Framer Motion
+- **Architecture:** Real-time low-latency Vapi voice agent simulating technical & HR interviews with instant structured feedback reports.
+- **Live:** https://will-they-hire-me.vercel.app/ | **Repo:** https://github.com/markstone111/will_they_hire_me
 
-## Will_They_Hire_Me – AI-Powered Mock Interview & Career Preparation Platform
-Tech Stack: TypeScript, Next.js, Firebase, Vapi, Firebase Authentication
+## 9. ByteCanvas — Browser-Based Visual-to-Code AI IDE
+- **Stack:** Next.js, TypeScript, WebContainers, WebSockets, Firebase, NextAuth
+- **Highlights:** Draw UI ideas on canvas, generate boilerplate with AI, refine code, and preview live inside in-browser WebContainers.
+- **Repo:** https://github.com/markstone111/ByteCanvas
 
-Description:
-- Built an AI-driven mock interview platform designed to simulate real-world technical and HR interview scenarios through real-time voice interactions. 
-- The platform provides candidates with instant AI-generated feedback, helping users improve communication, confidence, and interview performance before actual job interviews.
+## 10. Additional Shipped Builds
+- **Human Pose Estimation:** Real-time 30+ FPS webcam skeletal & hand-landmark tracker in Python, OpenCV, MediaPipe, and Streamlit ([Live](https://human-pose.streamlit.app/)).
+- **ChatSphere:** Intent-classification NLP chatbot with TF-IDF, Logistic Regression, voice input, and offline/online TTS ([Live](https://nikunj-chatbot.streamlit.app/)).
+- **TaskHive:** Native Android productivity app in Kotlin, Jetpack Compose, and Room Database with daily motivation quotes and streaks.
+- **Full-Stack eCommerce App:** Flutter + Firebase + Stripe payment gateway marketplace with seller admin panel.
 
-Key Features:
-- Real-time AI voice interview simulation
-- AI-powered interview feedback system
-- Authentication and user management using Firebase Auth
-- Responsive and high-performance frontend with Next.js
-- Interactive mock interview environment
-- Session-based interview practice
-- Scalable cloud-backed infrastructure
-- Modern UI optimized for fast user interaction
+---
 
-Challenges Solved:
-- Creating realistic voice-based interview interactions
-- Managing low-latency real-time communication workflows
-- Structuring AI-generated feedback for meaningful improvement
-- Designing scalable interview session handling and authentication systems
+# TECHNICAL SKILLS
+- **Languages:** Python, Kotlin, Dart, TypeScript, JavaScript (ES6+), Go, C, C++, Java
+- **Mobile:** Android (Kotlin, Jetpack Compose, Room DB, Coroutines), Flutter, React Native (Expo Router)
+- **Web & Frontend:** React, Next.js, Vite, Tailwind CSS, Framer Motion, HTML5, CSS3
+- **Backend & Databases:** FastAPI, Node.js, Express.js, Flask, Django, Go, PostgreSQL, Supabase (SQL & WebSockets), Firebase (Auth, Firestore, FCM), MongoDB, ChromaDB
+- **AI / ML & Vision:** TensorFlow, TensorFlow.js, Scikit-Learn, NLTK, OpenCV, MediaPipe, Ollama, Universal Sentence Encoder, Google Gemini API, RAG, Logistic Regression, Random Forest
+- **DevOps & Deployment:** Vercel (Edge & Serverless), Firebase Hosting, Render, Railway, Git/GitHub, Play Store Internal Testing
 
-Status:
-- Currently in progress
+---
 
-## SATYA – AI-Powered Misinformation Verification Platform
-Tech Stack: Python, Flask, Google Gemini API, Supabase (PostgreSQL), HTML5, CSS3, JavaScript, Chrome WebExtensions APIs, Vercel
-
-Description:
-- Built an AI-powered misinformation verification platform that helps users instantly validate the authenticity of online text and images. 
-- The system leverages Google Gemini AI to analyze suspicious content and generate evidence-backed authenticity reports with confidence scores, explanations, and reference sources. 
-- The platform includes both a web application and a browser extension for seamless real-time verification across the internet.
-
-Key Features:
-- AI-powered text and image verification
-- Google Gemini API integration
-- Browser extension for instant webpage verification
-- Evidence-based authenticity reports
-- Confidence scoring system
-- Anonymous scam reporting functionality
-- Web-based image upload and text analysis
-- Daily scam report digest system for administrators
-- Serverless-first deployment architecture
-
-Challenges Solved:
-- Detecting misleading or scam-related online content using AI
-- Building a lightweight real-time verification workflow
-- Integrating browser extension communication with backend services
-- Structuring understandable AI-generated authenticity reports
-- Managing scalable verification requests and report storage
-
-Status:
-- Active and deployed on [Satya](https://satya-one.vercel.app/)
-
-## Human Pose Estimation – Real-Time AI-Based Body Tracking System
-Tech Stack: OpenCV, Streamlit, TensorFlow
-
-Description:
-- Built a real-time human pose estimation system during a virtual internship program. 
-- The application uses computer vision and deep learning techniques to detect and track human body movements through live video input and visual pose mapping. 
-- The project demonstrates practical implementation of AI-powered motion analysis using TensorFlow and OpenCV.
-
-Key Features:
-- Real-time human pose detection
-- Live video stream processing
-- AI-powered body landmark tracking
-- Interactive web interface using Streamlit
-- Pose visualization and mapping
-
-Challenges Solved:
-- Integrating computer vision models with real-time processing pipelines
-- Implementing pose tracking algorithms for body landmark detection
-- Building an interactive web interface for live video analysis
-- Visualizing complex pose data through clear and intuitive mappings
-
-Status:
-- Active and deployed at [Human Pose Estimation](https://human-pose.streamlit.app/)
-
-# LINKS
-
-- GitHub: https://github.com/markstone111
-- LinkedIn: https://linkedin.com/in/nikunjm111
-- Portfolio: https://nikunjmaheshwari.in
-- Email: nikunjnehu@gmail.com
-
-# CURRENT FOCUS
-
-- Retrieval-Augmented Generation (RAG)
-- Backend architecture and scalable systems
-- Generative AI applications
-- PostgreSQL optimization
-- System design fundamentals
-
-# OPEN SOURCE
-
-- Active GitHub contributor
-- Regular project commits and maintenance
-- Exploring open-source collaboration
-
-# JOURNEY
-
-2024:
-- Started Android and ML development
-- Built NLP chatbot
-- Joined CYPHER leadership
-
-2025:
-- Started full-stack systems
-- Participated in hackathons
-- Began civic ecosystem platform
-- Exploring RAG and GenAI systems
-
-2026:
-- Participating in hackathons
-- Contributing to open source
-- Exploring AI and ML
-
-# SKILLS: Technical Capabilities
-
-## Mobile Development
-- Strong experience in Android using Kotlin and Jetpack Compose.
-- Proficient in React Native and Expo. Built Civicresolve and Should_i_bunk.
-
-## Backend Development
-- Working knowledge of Firebase and APIs. Currently expanding into scalable backend systems.
-- Working knowledge of PostgreSQL, Supabase, and relational database design.
-- Experience in Node.js, Express.js, FastAPI
-
-## Database Handling
-- Strong Experience in NoSQL Databases like Firestore, MongoDB. Well knowledge of SQL based Databases like PostgreSQL and Supabase.
- 
-## AI / ML
-- Experience with NLP-based chatbot systems. Actively learning ML and generative AI.
-
-## Problem Solving
-- Practices DSA regularly and applies structured thinking in projects.
-
-## Authentication and Authorisation
-- Worked with OAuth, Firebase Auth, Supabase Auth.
-- Experience in JWT.
-
-## Deployment Experience
-- Firebase Hosting
-- Render
-- Railway
-- Vercel
-- Netlify
-- Play Store internal testing
-
-## Engineering Approach
-
-Nikunj prioritizes:
-- scalable architecture
-- modular code organization
-- offline reliability
-- maintainability
-- user-centric workflows
-
-## Real-world Testing
-- Conducted usability testing with classmates
-- Tested civic issue workflows with mock reports
-
-## Possible Questions
-- Who is Nikunj?
-- Why should I hire Nikunj?
-- What is his tech stack?
-- What projects has he built?
-- What makes him different?
+# CONTACT & LINKS
+- **Portfolio:** https://nikunjmaheshwari.in
+- **GitHub:** https://github.com/markstone111
+- **LinkedIn:** https://www.linkedin.com/in/nikunjm111/
+- **Email:** nikunjnehu@gmail.com
+- **WhatsApp / Phone:** +91 9720324825
+- **Resume:** https://drive.google.com/file/d/1D--DFjIA2_KUhsAAtP9jfRqZZqohmiJT/view
+- **CLI Tool:** `npx nikunj` (`about`, `projects`, `resume`, `contact`)

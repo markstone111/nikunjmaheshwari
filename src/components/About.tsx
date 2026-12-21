@@ -290,13 +290,31 @@ const allSkills = [
   { name: "DSA", logo: "/logos/leetcode.svg" }
 ];
 
+const recruiterPrompts: Array<{ label: string; query: string; mode: 'TARS' | 'CASE' }> = [
+  {
+    label: '30s AI / Full-Stack Pitch',
+    query: 'Pitch Nikunj for an AI / Full-Stack Software Engineer role in 30 seconds.',
+    mode: 'TARS',
+  },
+  {
+    label: 'CivicResolve Offline + ML',
+    query: "How did Nikunj build CivicResolve's offline-to-SMS queue and Random Forest severity scoring?",
+    mode: 'CASE',
+  },
+  {
+    label: 'Pomniter & SATYA Trade-Offs',
+    query: 'Compare the system architecture and engineering trade-offs behind Pomniter and SATYA.',
+    mode: 'CASE',
+  },
+];
+
 const tarsQuestions = [
-  'Is he open to remote work?', 
-  'Why should I hire him?', 
-  'What is his strongest project?', 
-  'What tech stack does he use?', 
-  'Tell me about his experience', 
-  'What makes him different?'
+  'Why should I hire Nikunj?',
+  'Break down his GDG & Codemate leadership',
+  'Tell me about Mate-Bot (RAG) & KaSunwai',
+  'How does T.A.R.S itself stream under the hood?',
+  'What did he screen for at Pacer Group?',
+  'What makes his engineering approach different?',
 ];
 
 const cliCommands = [
@@ -431,18 +449,37 @@ const About = () => {
              </div>
           </div>
 
-          {/* Sub-System Support: Auto-Scrolling TARS Prompts */}
+          {/* Sub-System Support: Recruiter Mode + Auto-Scrolling TARS Prompts */}
           <motion.div 
-             whileHover={{ translateY: -5 }}
-             className="w-full border-4 border-black bg-brutal-green p-6 shadow-brutal flex flex-col gap-4 overflow-hidden relative"
+             whileHover={{ translateY: -3 }}
+             className="w-full border-4 border-black bg-brutal-green p-6 shadow-brutal flex flex-col gap-5 overflow-hidden relative"
           >
-             <div className="w-full flex justify-between uppercase font-black text-xs md:text-sm tracking-widest border-b-4 border-black pb-2 text-black">
-                 <span>Sub-System Support</span>
-                 <span>GOT QUESTIONS? ASK TARS</span>
+             <div className="w-full flex flex-wrap justify-between items-center gap-2 uppercase font-black text-xs md:text-sm tracking-widest border-b-4 border-black pb-2 text-black">
+                 <span>Sub-System Support // Recruiter Mode</span>
+                 <span>CLICK TO QUERY T.A.R.S OR C.A.S.E</span>
+             </div>
+
+             {/* Static High-Signal Recruiter Quick Prompts */}
+             <div className="grid sm:grid-cols-3 gap-3">
+               {recruiterPrompts.map((item) => (
+                 <Link
+                   key={item.label}
+                   to="/tars"
+                   state={{ query: item.query, mode: item.mode }}
+                   className="group flex flex-col justify-between p-3.5 bg-black text-white border-2 border-black shadow-[4px_4px_0_rgba(255,255,255,0.6)] hover:bg-brutal-yellow hover:text-black hover:-translate-y-0.5 transition-all"
+                 >
+                   <span className="font-mono text-[10px] font-black uppercase tracking-widest text-brutal-green group-hover:text-black">
+                     {item.mode} MODE // PITCH
+                   </span>
+                   <span className="font-black text-sm md:text-base tracking-tight mt-1">
+                     {item.label} →
+                   </span>
+                 </Link>
+               ))}
              </div>
              
              {/* Auto-scrolling Marquee Container */}
-             <div className="flex relative overflow-hidden py-4 w-full group">
+             <div className="flex relative overflow-hidden py-2 w-full group">
                  <motion.div 
                    className="flex whitespace-nowrap gap-6 pl-6"
                    animate={{ x: ["0%", "-50%"] }}
@@ -453,8 +490,8 @@ const About = () => {
                       <Link 
                         key={i}
                         to="/tars" 
-                        state={{ query: q }} 
-                        className="inline-block bg-white dark:bg-gray-800 border-2 border-black px-6 py-3 font-black text-sm md:text-base tracking-tighter text-black dark:text-white hover:bg-brutal-pink hover:text-black transition-colors shadow-[4px_4px_0_rgba(0,0,0,1)] whitespace-nowrap"
+                        state={{ query: q, mode: 'TARS' }} 
+                        className="inline-block bg-white dark:bg-gray-800 border-2 border-black px-5 py-2.5 font-black text-sm md:text-base tracking-tighter text-black dark:text-white hover:bg-brutal-pink hover:text-black transition-colors shadow-[4px_4px_0_rgba(0,0,0,1)] whitespace-nowrap"
                       >
                         {q}
                       </Link>
