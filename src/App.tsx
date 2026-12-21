@@ -15,6 +15,7 @@ import ScrollIndicators from './components/ScrollIndicators';
 const TerminalPage = lazy(() => import('./pages/TerminalPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const BlogsPage = lazy(() => import('./pages/BlogsPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const ObsessionsPage = lazy(() => import('./pages/ObsessionsPage'));
 const TarsPage = lazy(() => import('./pages/TarsPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -77,6 +78,7 @@ function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/obsessions" element={<ObsessionsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:slug" element={<BlogPostPage />} />
             <Route path="/tars" element={<TarsPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />

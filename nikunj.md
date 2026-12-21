@@ -119,6 +119,16 @@ Nikunj Maheshwari is a results-driven B.Tech student at North-Eastern Hill Unive
 
 ---
 
+# ENGINEERING BLOGS (NIKUNJ'S LAB)
+- **How MCP Lazy-Loading Cuts Idle Tool Tokens by 85%:** Two-phase MCP discovery in Andromity (compact startup indexing + dynamic schema injection) across 50+ tools.
+- **Building a Multi-Agent Terminal (Planner -> Coder -> Tester -> Reviewer):** Decoupled agent profiles lifting multi-file refactor success from ~30% to over 82%.
+- **Why I Ripped Out Pinecone for Direct Context Grounding in T.A.R.S:** Replacing <10k-token vector RAG with full-context injection and streaming Edge SSE fallback.
+- **Designing Pomniter (Parts 1 & 2):** Turning forgotten screenshots into local-first semantic memories.
+- **Should I Bunk? Zero-Failure Math Engine:** Deterministic safe-bunk/recovery equations, 4 college attendance states, and native Android home screen widgets.
+- **Offline-First Civic AI:** SMS fallback queues and fast Random Forest triage vs heavyweight vision LLMs.
+
+---
+
 # TECHNICAL SKILLS
 - **Languages:** Python, Kotlin, Dart, TypeScript, JavaScript (ES6+), Go, C, C++, Java
 - **Mobile:** Android (Kotlin, Jetpack Compose, Room DB, Coroutines), Flutter, React Native (Expo Router)
