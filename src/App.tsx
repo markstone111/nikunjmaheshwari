@@ -21,6 +21,7 @@ import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import DevelopersPage from './pages/DevelopersPage';
 import CertificationsPage from './pages/CertificationsPage';
+import ExperiencePage from './pages/ExperiencePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -71,6 +72,7 @@ function App() {
           <Route path="/developers" element={<DevelopersPage />} />
           <Route path="/docs" element={<DevelopersPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
         </Routes>
         
         {/* Global Footer (Hidden on Terminal and TARS) */}
