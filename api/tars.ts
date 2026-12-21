@@ -59,6 +59,14 @@ Results-driven B.Tech student at North-Eastern Hill University (NEHU), Shillong,
 - **ChatSphere**: Intent-based NLP chatbot with TF-IDF, Logistic Regression, voice input, and TTS. Live: https://nikunj-chatbot.streamlit.app/
 - **TaskHive**: Native Android task manager in Kotlin, Jetpack Compose, and Room Database with daily quotes and streaks.
 
+## Engineering Blog Articles (Nikunj's Lab /blogs)
+- **"How MCP Lazy-Loading Cuts Idle Tool Tokens by 85%"**: Explains Andromity's two-phase MCP tool discovery (compact indexing of names/summaries at startup, semantic intent matching, and dynamic JSON schema injection) cutting idle prompt tokens by ~85% across 50+ tools.
+- **"Building a Multi-Agent Terminal: Planner -> Coder -> Tester -> Reviewer"**: Details Andromity's decoupled multi-agent profile pipeline raising multi-file refactor success rates from ~30% to over 82%.
+- **"Why I Ripped Out Pinecone for Direct Context Grounding in T.A.R.S"**: Covers replacing small-scale Vector RAG with full-context prompt injection + streaming Edge SSE fallback.
+- **"The Problem with Screenshots Isn't Storage. It's Memory." & "Designing Pomniter"**: 2-part series on turning forgotten screenshots into a local-first semantic second brain.
+- **"Should I Bunk? Designing a Zero-Failure Attendance Math Engine"**: Details deterministic safe-bunk buffer & deficit recovery equations, 4 attendance states, and native Android home screen widgets.
+- **"Offline-First Civic AI: SMS Fallbacks & Fast Edge Triage"**: Examines connectivity-resilient design and Random Forest vs heavy vision LLMs in CivicResolve and KaSunwai.
+
 ## Contact & Links
 - Website: https://nikunjmaheshwari.in
 - GitHub: https://github.com/markstone111

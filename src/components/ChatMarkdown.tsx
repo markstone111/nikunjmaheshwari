@@ -2,6 +2,7 @@ import React from 'react';
 
 interface ChatMarkdownProps {
   content: string;
+  variant?: 'chat' | 'article';
 }
 
 const INLINE_TOKEN_REGEX =
@@ -20,7 +21,6 @@ function renderInline(text: string): React.ReactNode[] {
 
     const key = `${match.index}-${match[0].length}`;
     if (match[2] && match[3]) {
-      // Markdown link [label](url)
       nodes.push(
         <a
           key={key}
@@ -33,7 +33,6 @@ function renderInline(text: string): React.ReactNode[] {
         </a>
       );
     } else if (match[4]) {
-      // Inline code
       nodes.push(
         <code
           key={key}
@@ -43,21 +42,18 @@ function renderInline(text: string): React.ReactNode[] {
         </code>
       );
     } else if (match[5]) {
-      // Bold **text**
       nodes.push(
         <strong key={key} className="font-black text-black dark:text-white">
           {match[5]}
         </strong>
       );
     } else if (match[6]) {
-      // Italic *text*
       nodes.push(
         <em key={key} className="italic">
           {match[6]}
         </em>
       );
     } else if (match[7]) {
-      // Bare URL (trim trailing punctuation like . or ,)
       const rawUrl = match[7];
       const cleanUrl = rawUrl.replace(/[.,;:!?)]+$/, '');
       const trailing = rawUrl.slice(cleanUrl.length);
@@ -87,18 +83,18 @@ function renderInline(text: string): React.ReactNode[] {
 }
 
 /**
- * Lightweight, streaming-safe Neo-Brutalist Markdown renderer for TARS/CASE chat bubbles.
+ * Lightweight, streaming-safe Neo-Brutalist Markdown renderer for TARS/CASE chat bubbles and blog articles.
  */
-export default function ChatMarkdown({ content }: ChatMarkdownProps) {
+export default function ChatMarkdown({ content, variant = 'chat' }: ChatMarkdownProps) {
   const lines = content.replace(/\r\n/g, '\n').split('\n');
   const blocks: React.ReactNode[] = [];
   let i = 0;
+  const isArticle = variant === 'article';
 
   while (i < lines.length) {
     const line = lines[i];
     const trimmed = line.trim();
 
-    // Skip blank lines
     if (!trimmed) {
       i++;
       continue;
@@ -112,11 +108,11 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
         codeLines.push(lines[i]);
         i++;
       }
-      if (i < lines.length) i++; // consume closing ```
+      if (i < lines.length) i++;
       blocks.push(
         <pre
           key={`code-${i}`}
-          className="my-2 p-3 bg-black text-brutal-green border-2 border-black overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"
+          className="my-3 p-4 bg-black text-brutal-green border-3 border-black shadow-brutal-sm overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"
         >
           <code>{codeLines.join('\n')}</code>
         </pre>
@@ -124,9 +120,29 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
       continue;
     }
 
+    // Blockquote >
+    if (trimmed.startsWith('> ')) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('> ')) {
+        quoteLines.push(lines[i].trim().slice(2));
+        i++;
+      }
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          className="my-3 border-l-4 border-brutal-green bg-brutal-yellow/30 dark:bg-tars-gray px-4 py-3 font-bold italic text-black dark:text-gray-100"
+        >
+          {renderInline(quoteLines.join(' '))}
+        </blockquote>
+      );
+      continue;
+    }
+
     // Horizontal rule ---
     if (/^[-*_]{3,}$/.test(trimmed)) {
-      blocks.push(<hr key={`hr-${i}`} className="my-3 border-t-2 border-black/30 dark:border-brutal-green/40" />);
+      blocks.push(
+        <hr key={`hr-${i}`} className="my-5 border-t-2 border-black/25 dark:border-brutal-green/35" />
+      );
       i++;
       continue;
     }
@@ -136,8 +152,13 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
     if (headingMatch) {
       const level = headingMatch[1].length;
       const headingText = headingMatch[2];
-      const sizeClass =
-        level === 1
+      const sizeClass = isArticle
+        ? level === 1
+          ? 'text-2xl sm:text-3xl font-black uppercase tracking-tight border-b-4 border-black dark:border-brutal-green pb-2 mt-7 mb-3'
+          : level === 2
+            ? 'text-xl sm:text-2xl font-black uppercase tracking-tight mt-7 mb-2.5'
+            : 'text-base sm:text-lg font-black uppercase tracking-wide mt-5 mb-2'
+        : level === 1
           ? 'text-lg sm:text-xl font-black uppercase tracking-tight border-b-2 border-black dark:border-brutal-green pb-1 mt-2 mb-1.5'
           : level === 2
             ? 'text-base sm:text-lg font-black uppercase tracking-tight mt-2.5 mb-1'
@@ -159,9 +180,9 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
         i++;
       }
       blocks.push(
-        <ul key={`ul-${i}`} className="space-y-1.5 my-1.5 pl-1">
+        <ul key={`ul-${i}`} className="space-y-2 my-2 pl-1">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 leading-relaxed">
+            <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
               <span className="font-black text-black dark:text-brutal-yellow shrink-0 select-none">›</span>
               <span className="min-w-0 break-words">{renderInline(item)}</span>
             </li>
@@ -181,9 +202,9 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
         i++;
       }
       blocks.push(
-        <ol key={`ol-${i}`} className="space-y-1.5 my-1.5 pl-1">
+        <ol key={`ol-${i}`} className="space-y-2 my-2 pl-1">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 leading-relaxed">
+            <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
               <span className="font-black text-black dark:text-brutal-yellow shrink-0 select-none">
                 {item.num}.
               </span>
@@ -195,13 +216,14 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
       continue;
     }
 
-    // Regular paragraph (group consecutive plain lines until blank or block token)
+    // Regular paragraph
     const paraLines: string[] = [];
     while (i < lines.length) {
       const curr = lines[i].trim();
       if (
         !curr ||
         curr.startsWith('```') ||
+        curr.startsWith('> ') ||
         /^[-*_]{3,}$/.test(curr) ||
         /^#{1,4}\s+/.test(curr) ||
         /^[-*+]\s+/.test(curr) ||
@@ -220,5 +242,15 @@ export default function ChatMarkdown({ content }: ChatMarkdownProps) {
     );
   }
 
-  return <div className="space-y-2.5 text-[0.95rem] sm:text-[1.02rem] font-medium">{blocks}</div>;
+  return (
+    <div
+      className={
+        isArticle
+          ? 'space-y-4 text-base sm:text-[1.08rem] font-medium text-gray-800 dark:text-gray-200 leading-7'
+          : 'space-y-2.5 text-[0.95rem] sm:text-[1.02rem] font-medium'
+      }
+    >
+      {blocks}
+    </div>
+  );
 }
