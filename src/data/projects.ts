@@ -1,3 +1,10 @@
+export interface ProjectArchitecture {
+  summary: string;
+  pipeline: string[];
+  tradeoff: string;
+  impact?: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -8,6 +15,7 @@ export interface Project {
   imageUrl: string;
   liveLink?: string;
   githubLink?: string;
+  architecture?: ProjectArchitecture;
 }
 
 export const projectsData: Project[] = [
@@ -34,7 +42,18 @@ export const projectsData: Project[] = [
     ],
     backgroundColor: "bg-brutal-pink",
     imageUrl: "/assets/project_thumbnail/kasunwai.png",
-    githubLink: "https://github.com/markstone111/nehu-reporting"
+    githubLink: "https://github.com/markstone111/nehu-reporting",
+    architecture: {
+      summary: "Dual-service Go + FastAPI pipeline pairing on-device OCR/geo-tagging with Gemini agency routing and real-time WebSocket/FCM dispatch.",
+      pipeline: [
+        "Flutter Client (OCR + Geo-Tagging)",
+        "Go & FastAPI Multi-Region Gateway",
+        "Gemini AI Analysis + Severity ML",
+        "Supabase SQL + WebSockets / FCM"
+      ],
+      tradeoff: "Split high-concurrency API routing into Go while keeping Python/FastAPI strictly for ML and Gemini inference to isolate latency spikes.",
+      impact: "Low-latency multi-region civic triage with offline disaster resilience"
+    }
   },
   {
     id: "civic-resolve",
@@ -58,7 +77,18 @@ export const projectsData: Project[] = [
     ],
     backgroundColor: "bg-brutal-yellow",
     imageUrl: "/assets/project_thumbnail/civicresolve.png",
-    githubLink: "https://github.com/markstone111/Civic_Resolve"
+    githubLink: "https://github.com/markstone111/Civic_Resolve",
+    architecture: {
+      summary: "Offline-first citizen and field-worker ecosystem with automatic SMS fallback and multimodal Random Forest severity triage.",
+      pipeline: [
+        "React Native + Offline-to-SMS Queue",
+        "Node.js Ingestion + Firebase Auth",
+        "Random Forest Severity Classifier",
+        "Firestore + WebSockets / FCM Alerts"
+      ],
+      tradeoff: "Chose a lightweight Random Forest classifier over heavy vision LLMs for severity scoring so triage stays fast and predictable during disaster traffic surges.",
+      impact: "Shortlisted for technical evaluation by the Government of Meghalaya"
+    }
   },
   {
     id: "pomniter",
@@ -75,7 +105,7 @@ export const projectsData: Project[] = [
     ],
     techStack: [
       "Dart", 
-      "Python",
+      "Python", 
       "C++", 
       "TypeScript", 
       "Kotlin", 
@@ -84,22 +114,44 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-blue",
     imageUrl: "/assets/project_thumbnail/pomniter.png",
     liveLink: "https://pomniter.nikunjmaheshwari.in/",
-    githubLink: "https://github.com/markstone111/pomniter-app"
+    githubLink: "https://github.com/markstone111/pomniter-app",
+    architecture: {
+      summary: "100% local-first multimodal retrieval pipeline combining Universal Sentence Encoder, Ollama, and ChromaDB hybrid search with zero cloud telemetry.",
+      pipeline: [
+        "Flutter Background Screenshot Capture",
+        "USE + Local Ollama Multimodal Embedder",
+        "Local ChromaDB + Cosine Deduplication",
+        "Hybrid Semantic + Exact Memory Query"
+      ],
+      tradeoff: "Executed embeddings and vector indexing strictly on-device via Ollama + ChromaDB rather than cloud APIs to guarantee complete screenshot privacy.",
+      impact: "Cross-platform semantic recall across Android, iOS, Windows, macOS & Linux"
+    }
   },
   {
     id: "portfolio-website",
-    name: "Neo-Brutalist Portfolio",
-    description: "A highly interactive, visually striking personal portfolio designed with a neo-brutalist aesthetic, parallax scroll mechanics, and an integrated AI terminal.",
+    name: "Neo-Brutalist Portfolio & T.A.R.S",
+    description: "A highly interactive, visually striking personal portfolio designed with a neo-brutalist aesthetic, parallax scroll mechanics, an interactive CLI, and a streaming AI assistant (T.A.R.S / C.A.S.E).",
     bulletPoints: [
-      "Built a fully custom terminal interface with interactive commands",
-      "Engineered scroll-linked parallax animations using Framer Motion",
-      "Designed a responsive layout with stark contrast and heavy drop shadows"
+      "Engineered a streaming Vercel Edge AI backend (/api/tars) with per-candidate first-token timeouts and automatic multi-model fallback across OpenRouter providers.",
+      "Replaced Vector RAG with direct full-context injection (~1.5k tokens) and strict grounding rules to eliminate retrieval mismatch and cut latency.",
+      "Built a fully custom terminal interface with interactive commands, code-split lazy routes, and an accompanying npm CLI (npx nikunj)."
     ],
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite"],
+    techStack: ["React", "TypeScript", "Vercel Edge SSE", "OpenRouter", "Vercel KV", "Tailwind CSS", "Framer Motion"],
     backgroundColor: "bg-brutal-green",
     imageUrl: "/assets/project_thumbnail/portfolio.png",
-    liveLink: "https://nikunjmaheshwari.vercel.app/",
-    githubLink: "https://github.com/markstone111/nikunjmaheshwari"
+    liveLink: "https://nikunjmaheshwari.in/",
+    githubLink: "https://github.com/markstone111/nikunjmaheshwari",
+    architecture: {
+      summary: "Code-split React SPA paired with a streaming Vercel Edge AI gateway using direct context grounding, KV rate limiting, and resilient provider fallback.",
+      pipeline: [
+        "React + Streaming Markdown Console",
+        "Vercel Edge /api/tars + KV Rate Limit",
+        "Direct Grounded Context Injection",
+        "Multi-Provider SSE Fallback Chain"
+      ],
+      tradeoff: "Injected the curated knowledge base directly into the system prompt instead of querying Pinecone embeddings, eliminating vector search latency and chunk-mismatch errors.",
+      impact: "~1.3s–2s time-to-first-token with zero 504 gateway timeouts"
+    }
   },
   {
     id: "should-i-bunk",
@@ -114,7 +166,18 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-blue",
     imageUrl: "/assets/project_thumbnail/should-i-bunk.png",
     liveLink: "https://github.com/markstone111/Should_I_Bunk/releases/tag/Bunk_Predictor_v0.0.1",
-    githubLink: "https://github.com/markstone111/Should_I_Bunk"
+    githubLink: "https://github.com/markstone111/Should_I_Bunk",
+    architecture: {
+      summary: "Lightweight mobile feature-input form backed by a hosted Python Flask Logistic Regression inference service on Render.",
+      pipeline: [
+        "Mobile UI (Attendance & Exam Inputs)",
+        "Feature Vector Normalization",
+        "Flask Logistic Regression API (Render)",
+        "Real-Time Safe-Skip Verdict + CSV"
+      ],
+      tradeoff: "Selected interpretable Logistic Regression over black-box ensembles so probability thresholds stay calibrated, fast, and explainable to students.",
+      impact: "Actively used by 100+ students at NEHU Shillong"
+    }
   },
   {
     id: "ecommerce-app",
@@ -144,7 +207,17 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-yellow",
     imageUrl: "/assets/project_thumbnail/humanpose.png",
     liveLink: "https://human-pose.streamlit.app/",
-    githubLink: "https://github.com/markstone111/side_end.dev/tree/main/human-pose-estimation"
+    githubLink: "https://github.com/markstone111/side_end.dev/tree/main/human-pose-estimation",
+    architecture: {
+      summary: "Low-overhead computer vision pipeline extracting body and hand landmarks with MediaPipe and rendering skeletal overlays at 30+ FPS.",
+      pipeline: [
+        "Webcam Frame Capture (OpenCV)",
+        "MediaPipe Landmark Inference",
+        "Confidence Threshold Filtering",
+        "Live Canvas Skeletal Overlay (Streamlit)"
+      ],
+      tradeoff: "Exposed tunable detection confidence thresholds in the UI so users can balance tracking stability against frame rate on varied hardware."
+    }
   },
   
   {
@@ -162,7 +235,17 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-yellow",
     imageUrl: "/assets/project_thumbnail/chatsphere.png",
     liveLink: "https://nikunj-chatbot.streamlit.app/",
-    githubLink: "https://github.com/markstone111/side_end.dev/tree/main/ChatBot(Intent-Based)"
+    githubLink: "https://github.com/markstone111/side_end.dev/tree/main/ChatBot(Intent-Based)",
+    architecture: {
+      summary: "Voice-enabled conversational pipeline pairing TF-IDF intent classification with dual offline/online TTS synthesis and CSV audit logging.",
+      pipeline: [
+        "Mic / Text Input (speech_recognition)",
+        "TF-IDF Vectorizer + Logistic Regression",
+        "Intent Response Router + CSV Logger",
+        "Dual TTS Output (pyttsx3 / gTTS)"
+      ],
+      tradeoff: "Paired deterministic TF-IDF intent classification with lightweight neural models to keep inference instant on CPU-only Streamlit hosting."
+    }
   },
   {
     id: "satya",
@@ -180,7 +263,18 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-green",
     imageUrl: "/assets/project_thumbnail/satya.png",
     liveLink: "https://satya-one.vercel.app/",
-    githubLink: "https://github.com/markstone111/Satya"
+    githubLink: "https://github.com/markstone111/Satya",
+    architecture: {
+      summary: "Cross-surface misinformation verification pipeline serving both a Chrome context-menu extension and web client via Gemini multimodal analysis.",
+      pipeline: [
+        "Chrome Extension / Web Upload",
+        "Python Verification API",
+        "Gemini Multimodal Verdict & Confidence",
+        "Supabase PostgreSQL + Daily Scam Digest"
+      ],
+      tradeoff: "Structured Gemini outputs into strict verdict + confidence + reference URLs so users see verifiable evidence rather than opaque binary flags.",
+      impact: "Cleared Round 1 of Google Cloud Gen AI Exchange Hackathon (250k+ devs)"
+    }
   },
   {
     id: "will-they-hire-me",
@@ -196,7 +290,17 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-yellow",
     imageUrl: "/assets/project_thumbnail/will-they-hire-me.png",
     liveLink: "https://will-they-hire-me.vercel.app/",
-    githubLink: "https://github.com/markstone111/will_they_hire_me"
+    githubLink: "https://github.com/markstone111/will_they_hire_me",
+    architecture: {
+      summary: "Low-latency real-time voice interview simulator orchestrating Vapi voice streams, session state, and structured post-interview feedback.",
+      pipeline: [
+        "Next.js Client + Firebase Auth",
+        "Vapi Real-Time Voice Stream",
+        "Role-Specific Interview Evaluator",
+        "Structured Instant Feedback Report"
+      ],
+      tradeoff: "Offloaded WebRTC/voice turn-taking to Vapi so the Next.js layer focuses on low-latency session orchestration and feedback generation."
+    }
   },
   {
     id: "bytecanvas",
@@ -214,7 +318,17 @@ export const projectsData: Project[] = [
     backgroundColor: "bg-brutal-pink",
     imageUrl: "/assets/project_thumbnail/bytecanvas.png",
     liveLink: "",
-    githubLink: "https://github.com/markstone111/ByteCanvas"
+    githubLink: "https://github.com/markstone111/ByteCanvas",
+    architecture: {
+      summary: "In-browser visual-to-code IDE combining sketch/canvas input, AI component generation, WebSocket sync, and WebContainer live execution.",
+      pipeline: [
+        "Interactive Drawing Canvas + NextAuth",
+        "AI UI Boilerplate Generator",
+        "WebSockets Live Sync",
+        "In-Browser WebContainer Runtime Preview"
+      ],
+      tradeoff: "Ran execution inside client-side WebContainers instead of remote cloud sandboxes to eliminate container cold-starts and server compute cost."
+    }
   },
   {
     id: "taskhive",

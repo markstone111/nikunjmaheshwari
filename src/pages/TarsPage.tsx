@@ -71,11 +71,15 @@ export default function TarsPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Read State Query safely
+  // Read State Query & optional Mode safely
   useEffect(() => {
-    if (location.state && location.state.query) {
-      setInputValue(location.state.query);
-      
+    const navState = location.state as { query?: string; mode?: 'TARS' | 'CASE' } | null;
+    if (navState?.query) {
+      setInputValue(navState.query);
+      if (navState.mode === 'TARS' || navState.mode === 'CASE') {
+        setMode(navState.mode);
+      }
+
       // Clear React Router state cleanly without breaking React 18 StrictMode
       navigate(location.pathname, { replace: true, state: {} });
     }
