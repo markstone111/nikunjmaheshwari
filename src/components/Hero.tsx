@@ -159,7 +159,7 @@ const Hero = () => {
               <Linkedin size={18} />
             </a>
             <a 
-              href="mailto:contact@nikunjmaheshwari.xyz" 
+              href="mailto:nikunjnehu@gmail.com" 
               className="p-2 sm:p-2.5 bg-white dark:bg-tars-dark border-2 border-black shadow-brutal-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none hover:bg-brutal-pink transition-all text-black dark:text-white"
               title="Email Contact"
               aria-label="Email Contact"

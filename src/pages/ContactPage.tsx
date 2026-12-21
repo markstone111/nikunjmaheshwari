@@ -20,9 +20,9 @@ export default function ContactPage() {
           </p>
           
           <div className="mt-8 space-y-4">
-            <a href="mailto:contact@nikunjmaheshwari.xyz" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            <a href="mailto:nikunjnehu@gmail.com" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
               <Mail className="w-6 h-6" />
-              <span>contact@nikunjmaheshwari.xyz</span>
+              <span>nikunjnehu@gmail.com</span>
             </a>
             <a href="https://wa.me/919720324825" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-green-600 dark:hover:text-green-400 transition-colors">
               <Phone className="w-6 h-6 text-green-500" />

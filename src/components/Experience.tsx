@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Briefcase, Calendar, MapPin, ExternalLink, Zap } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, ExternalLink, Zap, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { experiencesData, ExperienceItem } from '../data/experience';
 
 const badgeColorStyles: Record<string, string> = {
@@ -25,7 +26,7 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
       initial={{ opacity: 0, x: -30 }}
       animate={cardInView ? { opacity: 1, x: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.15 }}
-      className="relative mb-12 last:mb-0"
+      className="relative mb-10 last:mb-0"
     >
       {/* Brutalist Timeline Marker Node */}
       <div className="absolute -left-[35px] sm:-left-[51px] md:-left-[59px] top-6 w-7 h-7 bg-white dark:bg-tars-dark border-3 border-black shadow-brutal-sm flex items-center justify-center font-mono font-black text-xs text-black dark:text-white">
@@ -65,7 +66,6 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
             </div>
           </div>
 
-          {/* Org External Link (if present) */}
           {item.orgUrl && (
             <a
               href={item.orgUrl}
@@ -81,7 +81,7 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
         </div>
 
         {/* Responsibilities List */}
-        <div className="space-y-2 mb-6">
+        <div className="space-y-2 mb-5">
           {item.responsibilities.map((resp, i) => (
             <div key={i} className="flex items-start gap-2.5 text-sm sm:text-base font-medium text-gray-800 dark:text-gray-200">
               <span className="text-black dark:text-brutal-green font-mono font-black text-base shrink-0 select-none">
@@ -94,7 +94,7 @@ const ExperienceCard = ({ item, index }: { item: ExperienceItem; index: number }
 
         {/* Highlight Metric Banner */}
         {item.metric && (
-          <div className="inline-flex items-center gap-2 p-2.5 bg-black text-brutal-green dark:bg-tars-board dark:text-brutal-green border-2 border-black font-mono font-bold text-xs sm:text-sm mb-6 w-full shadow-brutal-sm">
+          <div className="inline-flex items-center gap-2 p-2.5 bg-black text-brutal-green dark:bg-tars-board dark:text-brutal-green border-2 border-black font-mono font-bold text-xs sm:text-sm mb-5 w-full shadow-brutal-sm">
             <Zap size={14} className="shrink-0 text-brutal-yellow" />
             <span className="tracking-wide">{item.metric}</span>
           </div>
@@ -123,6 +123,10 @@ export default function Experience() {
     threshold: 0.1,
   });
 
+  // Keep the homepage concise: Current role + 1 latest role
+  const featuredExperiences = experiencesData.slice(0, 2);
+  const totalCount = experiencesData.length;
+
   return (
     <section 
       id="experience" 
@@ -137,23 +141,34 @@ export default function Experience() {
           className="max-w-5xl mx-auto"
         >
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-14">
             <span className="inline-block px-3.5 py-1 mb-3 bg-brutal-pink text-black border-2 border-black font-mono font-bold text-xs uppercase shadow-brutal-sm">
-              CAREER LOG // CHRONOLOGY
+              CAREER LOG // 02 OF {String(totalCount).padStart(2, '0')} ROLES
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white uppercase tracking-tighter drop-shadow-[3px_3px_0_rgba(74,222,128,1)]">
               Experience
             </h2>
             <p className="mt-3 text-sm sm:text-base font-bold text-gray-700 dark:text-gray-300 uppercase tracking-widest font-mono">
-              Organizations, Roles &amp; Responsibilities
+              Current &amp; Latest Highlights
             </p>
           </div>
 
-          {/* Vertical Spine Timeline Layout */}
+          {/* Compact Vertical Spine Timeline Layout (2 Featured Roles) */}
           <div className="relative border-l-4 border-black dark:border-brutal-green ml-4 sm:ml-8 md:ml-12 pl-6 sm:pl-10 md:pl-12">
-            {experiencesData.map((item, index) => (
+            {featuredExperiences.map((item, index) => (
               <ExperienceCard key={item.id} item={item} index={index} />
             ))}
+          </div>
+
+          {/* CTA Button to Full Interactive /experience Route */}
+          <div className="flex justify-center mt-14">
+            <Link
+              to="/experience"
+              className="group brutal-btn bg-black text-white dark:bg-brutal-yellow dark:text-black px-8 sm:px-10 py-4 sm:py-5 text-lg sm:text-xl border-4 border-black font-black uppercase tracking-wider shadow-brutal hover:translate-y-1 hover:shadow-brutal-sm transition-all rounded-none inline-flex items-center gap-3"
+            >
+              <span>View All Experience ({totalCount})</span>
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
         </motion.div>

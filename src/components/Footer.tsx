@@ -60,7 +60,7 @@ export default function Footer() {
                 href="mailto:nikunjnehu@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block w-full text-center px-6 py-4 bg-brutal-green text-black border-2 border-black font-black text-xl hover:bg-black hover:text-brutal-green transition-colors"
+                className="inline-block w-full text-center px-6 py-4 bg-brutal-green text-black border-2 border-black font-black text-lg sm:text-xl hover:bg-black hover:text-brutal-green transition-colors"
                >
                 NIKUNJNEHU@GMAIL.COM
               </a>

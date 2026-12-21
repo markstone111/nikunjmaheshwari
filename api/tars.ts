@@ -21,13 +21,17 @@ Results-driven B.Tech student with a strong passion for app development, web tec
 - Building full-stack applications (Mobile + Backend + AI)
 - Quick learner of new technologies
 
-## Leadership & Roles
-- Operations and Strategy Head at Codemate club, North-Eastern Hill University (NEHU), Shillong's tech community. Organized coding events & workshops in collaboration with startups.
-- Assistant Executive Secretary at CYPHER (NEHU's official coding club). Organized community events and managed team coordination.
+## Leadership & Community Roles
+- **Web & Cloud Lead** at Google Developers Group (GDG) On Campus NEHU, Shillong [Sep 2026 - Present]: Leading campus-wide web engineering and cloud computing initiatives, delivering technical workshops, live build sessions, and peer mentorship tracks.
+- **Operations and Strategy Head** at Codemate – College Tech Community (NEHU, Shillong) [Apr 2026 - Sep 2026]: Directed end-to-end event operations and strategic execution, partnering with startups to conduct coding events and industry-aligned workshops.
+- **Technical Team Member** at Codemate – College Tech Community (NEHU, Shillong) [Sep 2025 - Mar 2026]: Conducted flagship Codefest competitions (competitive coding, typing, developer challenges), organized skill-building workshops, and built **Mate-Bot** (a RAG-based tech support bot for student queries on MCP/MQP/Placements and college events).
+- **Assistant Executive Secretary** at CYPHER – College Coding Group (NEHU's official coding club) [Sep 2024 - Aug 2026]: Organized coding events and workshops over a 2-year tenure, boosting student participation through targeted campus outreach and team coordination.
+- **Core Technical Team Member** at Google Developers Group (GDG) On Campus NEHU, Shillong [Sep 2024 - Jul 2025]: Contributed to organizing 5+ developer-focused events, workshops, and technical sessions for student developers.
 
 ## Internships
-- AICTE & TechSaksham (Microsoft & SAP) [Dec 2024 - Jan 2025]: Built a real-time human pose detection web app using Python and TensorFlow for body posture analysis. Deployed at: https://human-pose.streamlit.app/
-- AICTE Virtual Internship [Nov 2024 - Dec 2024]: Developed an NLP intent-based chatbot using NLTK and TensorFlow.
+- **IT Recruiter Intern** at Pacer Group (Mohali, Punjab, India) [Aug 2026 - Dec 2026]: Screened and evaluated engineering candidates for enterprise IT roles supporting Fortune 500 clients including Comcast, Wipro, and AT&T; matched candidate profiles against software development, cloud architecture, and IT infrastructure requirements.
+- **AI & Machine Learning Internship** at AICTE & TechSaksham (Microsoft & SAP) [Dec 2024 - Jan 2025]: Built a real-time human pose detection web app using Python, TensorFlow, TensorFlow.js, and OpenCV for live webcam posture analysis. Deployed at: https://human-pose.streamlit.app/
+- **ML Internship (NLP Chatbot)** at AICTE [Nov 2024 - Dec 2024]: Developed an NLP intent-based chatbot using Python, NLTK, and TensorFlow with structured predefined intents and contextual responses.
 
 ## Hackathons & Achievements
 - Google Solution Challenge 2025: Designed an Athlete Connection platform.
@@ -50,6 +54,14 @@ Results-driven B.Tech student with a strong passion for app development, web tec
 - **ChatSphere (Intent-based AI Chatbot)**: Chatbot learning via NLP and ML (Python, TensorFlow, Streamlit, GTTS).
 - **Athletica (In Progress)**: Platform connecting athletes and coaches (Flutter, Dart, Firebase, Node.js).
 - **TaskHive**: Smart Kotlin-based task manager with quotes, search, and Room database.
+- **Mate-Bot (Codemate)**: RAG-based tech support bot answering student queries on MCP, MQP, placements, and college events.
+
+## Contact & Links
+- Website: https://nikunjmaheshwari.in
+- GitHub: https://github.com/markstone111
+- LinkedIn: https://www.linkedin.com/in/nikunjm111/
+- Email: nikunjnehu@gmail.com
+- WhatsApp / Phone: +91 9720324825
 `;
 
 interface ModelCandidate {
