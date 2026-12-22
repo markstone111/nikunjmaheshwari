@@ -134,7 +134,7 @@ export default function BeyondIdePage() {
           <motion.div
             className="flex items-center gap-4 w-max"
             animate={{ x: ['0%', '-50%'] }}
-            transition={{ repeat: Infinity, ease: 'linear', duration: 28 }}
+            transition={{ repeat: Infinity, ease: 'linear', duration: 50 }}
           >
             {[...lifeMomentsData, ...lifeMomentsData].map((m, idx) => (
               <button
