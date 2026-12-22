@@ -76,7 +76,8 @@ export default function Footer() {
           <span className="font-bold text-lg uppercase tracking-wider text-black dark:text-white">
             © {new Date().getFullYear()} Nikunj Maheshwari. Built with Brutalism.
           </span>
-          <div className="flex gap-4 font-bold text-sm md:text-base text-black dark:text-white">
+          <div className="flex flex-wrap gap-4 font-bold text-sm md:text-base text-black dark:text-white">
+            <a href="/beyond_ide" className="hover:text-brutal-green transition-colors">Beyond IDE</a>
             <a href="/developers" className="hover:text-brutal-green transition-colors">Developers/API</a>
             <a href="/about" className="hover:text-brutal-green transition-colors">About</a>
             <a href="/privacy" className="hover:text-brutal-green transition-colors">Privacy Policy</a>

@@ -12,7 +12,8 @@ import {
   BookOpen, 
   Award,
   Search,
-  Briefcase
+  Briefcase,
+  Camera
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -26,6 +27,7 @@ export const navLinks = [
   { label: 'Obsessions', path: '/obsessions' },
   { label: 'Blogs', path: '/blogs' },
   { label: 'Certifications', path: '/certifications' },
+  { label: 'Beyond IDE', path: '/beyond_ide' },
   { label: 'T.A.R.S', path: '/tars' },
   { label: 'Contact', path: '/#contact', isHash: true },
 ];
@@ -38,6 +40,7 @@ export const dockItems = [
   { icon: BrainCircuit, label: 'Obsessions', path: '/obsessions' },
   { icon: BookOpen, label: 'Blogs', path: '/blogs' },
   { icon: Award, label: 'Certifications', path: '/certifications' },
+  { icon: Camera, label: 'Beyond IDE', path: '/beyond_ide' },
   { icon: Bot, label: 'T.A.R.S', path: '/tars' },
   { icon: Terminal, label: 'Terminal', path: '/terminal' },
   { icon: Mail, label: 'Contact', path: '/#contact', isHash: true },
@@ -141,7 +144,7 @@ export default function Navbar() {
                       to={item.path}
                       onClick={(e) => handleNavClick(e, item.path, item.isHash)}
                       className={cn(
-                        "px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-black uppercase tracking-wider transition-all duration-200 border-2",
+                        "whitespace-nowrap px-2 lg:px-2.5 py-1.5 text-[11px] lg:text-xs xl:text-sm font-black uppercase tracking-wider transition-all duration-200 border-2",
                         active
                           ? "bg-black text-white dark:bg-brutal-green dark:text-black border-black shadow-brutal-sm -translate-y-0.5"
                           : "border-transparent text-gray-800 dark:text-gray-200 hover:border-black hover:bg-white dark:hover:bg-tars-gray hover:shadow-brutal-sm hover:-translate-y-0.5"
