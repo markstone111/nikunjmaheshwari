@@ -13,6 +13,7 @@ import {
   Briefcase,
   BrainCircuit,
   BookOpen,
+  Camera,
 } from 'lucide-react';
 import '../command-palette.css';
 
@@ -98,6 +99,9 @@ export default function CommandPalette() {
                 </Command.Item>
                 <Command.Item onSelect={() => runCommand(() => navigate('/certifications'))} className="cmdk-item">
                   <Award className="mr-2 w-4 h-4" /> Certifications
+                </Command.Item>
+                <Command.Item onSelect={() => runCommand(() => navigate('/beyond_ide'))} className="cmdk-item">
+                  <Camera className="mr-2 w-4 h-4" /> Beyond IDE
                 </Command.Item>
                 <Command.Item onSelect={() => runCommand(() => navigateToSection('about'))} className="cmdk-item">
                   <User className="mr-2 w-4 h-4" /> About

@@ -24,6 +24,8 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
 const CertificationsPage = lazy(() => import('./pages/CertificationsPage'));
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
+const BeyondIdePage = lazy(() => import('./pages/BeyondIdePage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -87,6 +89,8 @@ function App() {
             <Route path="/docs" element={<DevelopersPage />} />
             <Route path="/certifications" element={<CertificationsPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/beyond_ide" element={<BeyondIdePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
 
