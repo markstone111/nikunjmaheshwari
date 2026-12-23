@@ -182,7 +182,7 @@ const Hero = () => {
             className="relative w-48 h-48 sm:w-60 sm:h-60 md:w-72 md:h-72 lg:w-80 lg:h-80 z-10 bg-brutal-green border-4 border-black shadow-brutal md:shadow-brutal-lg dark:shadow-[8px_8px_0px_0px_rgba(74,222,128,0.5)] rounded-sm overflow-hidden"
           >
             <img 
-              src="/hero_section_pic.jpeg" 
+              src="/hero_section_pic.webp" 
               alt="Nikunj Maheshwari Avatar" 
               className="w-full h-full object-cover transition-all duration-500" 
             />

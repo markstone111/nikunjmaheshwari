@@ -41,7 +41,7 @@ export const projectsData: Project[] = [
       "OCR"
     ],
     backgroundColor: "bg-brutal-pink",
-    imageUrl: "/assets/project_thumbnail/kasunwai.png",
+    imageUrl: "/assets/project_thumbnail/kasunwai.webp",
     githubLink: "https://github.com/markstone111/nehu-reporting",
     architecture: {
       summary: "Dual-service Go + FastAPI pipeline pairing on-device OCR/geo-tagging with Gemini agency routing and real-time WebSocket/FCM dispatch.",
@@ -76,7 +76,7 @@ export const projectsData: Project[] = [
       "Firebase Cloud Messaging"
     ],
     backgroundColor: "bg-brutal-yellow",
-    imageUrl: "/assets/project_thumbnail/civicresolve.png",
+    imageUrl: "/assets/project_thumbnail/civicresolve.webp",
     githubLink: "https://github.com/markstone111/Civic_Resolve",
     architecture: {
       summary: "Offline-first citizen and field-worker ecosystem with automatic SMS fallback and multimodal Random Forest severity triage.",
@@ -112,7 +112,7 @@ export const projectsData: Project[] = [
       "CMake"
     ],
     backgroundColor: "bg-brutal-blue",
-    imageUrl: "/assets/project_thumbnail/pomniter.png",
+    imageUrl: "/assets/project_thumbnail/pomniter.webp",
     liveLink: "https://pomniter.nikunjmaheshwari.in/",
     githubLink: "https://github.com/markstone111/pomniter-app",
     architecture: {
@@ -138,7 +138,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["React", "TypeScript", "Vercel Edge SSE", "OpenRouter", "Vercel KV", "Tailwind CSS", "Framer Motion"],
     backgroundColor: "bg-brutal-green",
-    imageUrl: "/assets/project_thumbnail/portfolio.png",
+    imageUrl: "/assets/project_thumbnail/portfolio.webp",
     liveLink: "https://nikunjmaheshwari.in/",
     githubLink: "https://github.com/markstone111/nikunjmaheshwari",
     architecture: {
@@ -164,7 +164,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["Flutter", "Python", "Machine Learning"],
     backgroundColor: "bg-brutal-blue",
-    imageUrl: "/assets/project_thumbnail/should-i-bunk.png",
+    imageUrl: "/assets/project_thumbnail/should-i-bunk.webp",
     liveLink: "https://github.com/markstone111/Should_I_Bunk/releases/tag/Bunk_Predictor_v0.0.1",
     githubLink: "https://github.com/markstone111/Should_I_Bunk",
     architecture: {
@@ -190,7 +190,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["Flutter", "Firebase", "Stripe API"],
     backgroundColor: "bg-brutal-pink",
-    imageUrl: "/assets/project_thumbnail/kasunwai.png",    
+    imageUrl: "/assets/project_thumbnail/kasunwai.webp",    
     githubLink: "https://github.com/markstone111"
   },
   {
@@ -205,7 +205,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["Python", "OpenCV", "MediaPipe"],
     backgroundColor: "bg-brutal-yellow",
-    imageUrl: "/assets/project_thumbnail/humanpose.png",
+    imageUrl: "/assets/project_thumbnail/humanpose.webp",
     liveLink: "https://human-pose.streamlit.app/",
     githubLink: "https://github.com/markstone111/side_end.dev/tree/main/human-pose-estimation",
     architecture: {
@@ -233,7 +233,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["Python", "TensorFlow", "Streamlit", "GTTS", "Scikit-learn"],
     backgroundColor: "bg-brutal-yellow",
-    imageUrl: "/assets/project_thumbnail/chatsphere.png",
+    imageUrl: "/assets/project_thumbnail/chatsphere.webp",
     liveLink: "https://nikunj-chatbot.streamlit.app/",
     githubLink: "https://github.com/markstone111/side_end.dev/tree/main/ChatBot(Intent-Based)",
     architecture: {
@@ -261,7 +261,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["JavaScript", "Django", "HTML", "Tailwind CSS"],
     backgroundColor: "bg-brutal-green",
-    imageUrl: "/assets/project_thumbnail/satya.png",
+    imageUrl: "/assets/project_thumbnail/satya.webp",
     liveLink: "https://satya-one.vercel.app/",
     githubLink: "https://github.com/markstone111/Satya",
     architecture: {
@@ -288,7 +288,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["TypeScript", "Next.js", "Firebase", "Vapi", "Firebase Auth"],
     backgroundColor: "bg-brutal-yellow",
-    imageUrl: "/assets/project_thumbnail/will-they-hire-me.png",
+    imageUrl: "/assets/project_thumbnail/will-they-hire-me.webp",
     liveLink: "https://will-they-hire-me.vercel.app/",
     githubLink: "https://github.com/markstone111/will_they_hire_me",
     architecture: {
@@ -316,7 +316,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["TypeScript", "Next.js", "Firebase", "Next Auth", "Web Sockets", "Web Container"],
     backgroundColor: "bg-brutal-pink",
-    imageUrl: "/assets/project_thumbnail/bytecanvas.png",
+    imageUrl: "/assets/project_thumbnail/bytecanvas.webp",
     liveLink: "",
     githubLink: "https://github.com/markstone111/ByteCanvas",
     architecture: {
@@ -342,7 +342,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["Kotlin", "Jetpack Compose", "Room Database"],
     backgroundColor: "bg-brutal-blue",
-    imageUrl: "/assets/project_thumbnail/taskhive.png",
+    imageUrl: "/assets/project_thumbnail/taskhive.webp",
     liveLink: "",
     githubLink: ""
   }
