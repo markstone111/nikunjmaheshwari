@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-brutal-text dark:text-gray-200 transition-colors duration-300">

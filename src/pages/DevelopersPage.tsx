@@ -1,4 +1,3 @@
-import React from 'react';
 import { FileJson, Code2, Terminal } from 'lucide-react';
 
 export default function DevelopersPage() {

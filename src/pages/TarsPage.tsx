@@ -266,12 +266,13 @@ export default function TarsPage() {
         setRateLimitRemaining(data.remaining);
       }
 
-      if (response.ok && data.response) {
+      if (response.ok && typeof data.response === 'string' && data.response.length > 0) {
+        const replyText = data.response;
         setMessages(prev => [...prev, {
           id: (Date.now() + 1).toString(),
           role: 'model',
           senderMode: mode,
-          content: data.response
+          content: replyText
         }]);
       } else {
         setMessages(prev => [...prev, {

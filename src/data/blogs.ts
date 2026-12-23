@@ -147,7 +147,7 @@ Finally, the Reviewer inspects the complete git diff against the plan to catch d
     readTime: '5 MIN READ',
     category: 'Systems & Architecture',
     pills: ['RAG vs Long-Context', 'Vercel Edge', 'SSE'],
-    imageUrl: '/assets/project_thumbnail/portfolio.png',
+    imageUrl: '/assets/project_thumbnail/portfolio.webp',
     shadowColor: 'bg-brutal-yellow',
     link: '/blogs/why-i-ripped-out-pinecone-for-direct-context-tars',
     content: `When I first wired up **T.A.R.S** and **C.A.S.E** on this portfolio, I built the textbook RAG pipeline: split \`nikunj.md\` by headings, generate embeddings, upsert chunks into **Pinecone**, and query top-k matches on every user message.
@@ -194,7 +194,7 @@ As soon as the first content delta arrives (~1.3s–2s), Vercel Edge flushes HTT
     readTime: '5 MIN READ',
     category: 'Systems & Architecture',
     pills: ['Pomniter', 'Open Source', 'Local AI'],
-    imageUrl: '/assets/project_thumbnail/pomniter.png',
+    imageUrl: '/assets/project_thumbnail/pomniter.webp',
     shadowColor: 'bg-brutal-blue',
     link: '/blogs/designing-pomniter-searchable-memories',
     content: `One change since Part 1: the project formerly called Breadcrumb is now **Pomniter**—inspired by the Russian word *помнить (pomnit)*, meaning *"to remember."*
@@ -299,7 +299,7 @@ That question sparked **Pomniter** (originally codenamed *Breadcrumb*): turning 
     readTime: '6 MIN READ',
     category: 'Product Engineering',
     pills: ['React Native', 'Expo', 'Android Widgets'],
-    imageUrl: '/assets/project_thumbnail/should-i-bunk.png',
+    imageUrl: '/assets/project_thumbnail/should-i-bunk.webp',
     shadowColor: 'bg-brutal-yellow',
     link: '/blogs/should-i-bunk-zero-failure-math-engine',
     content: `In most universities, maintaining **75%** or **80%** attendance is non-negotiable. Falling even 0.1% below the threshold can mean debarment from exams or lost internal marks.
@@ -359,7 +359,7 @@ Explore the open-source codebase on GitHub: https://github.com/markstone111/Shou
     readTime: '5 MIN READ',
     category: 'Systems & Architecture',
     pills: ['CivicResolve', 'KaSunwai', 'Edge ML'],
-    imageUrl: '/assets/project_thumbnail/civicresolve.png',
+    imageUrl: '/assets/project_thumbnail/civicresolve.webp',
     shadowColor: 'bg-brutal-green',
     link: '/blogs/offline-first-civic-ai-systems',
     content: `When building civic infrastructure apps like **CivicResolve** and **KaSunwai**, it is easy to assume stable 4G/5G connectivity and unlimited cloud LLM budgets.

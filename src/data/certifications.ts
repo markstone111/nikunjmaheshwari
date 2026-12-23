@@ -22,7 +22,7 @@ export const certificationsData: Certification[] = [
     category: 'Hackathons',
     credentialId: '2025H2S08GH-P900885',
     skills: ['Team Management', 'Node.js', 'Gen AI'],
-    imageUrl: '/assets/certificates/genai-hackathon.png',
+    imageUrl: '/assets/certificates/genai-hackathon.webp',
     description: 'Shortlisted among 4,400 teams and 270,000 developers.',
   },
   {
@@ -34,7 +34,7 @@ export const certificationsData: Certification[] = [
     credentialUrl: 'https://www.udemy.com/certificate/UC-a95d6120-69aa-4c9c-af00-61f021d9bd91/',
     credentialId: 'UC-a95d6120-69aa-4c9c-af00-61f021d9bd91',
     skills: ['Kotlin', 'Kotlin Coroutines', 'Android'],
-    imageUrl: '/assets/certificates/android-kotlin.png',
+    imageUrl: '/assets/certificates/android-kotlin.webp',
   },
   {
     id: 'canva-design',
@@ -45,7 +45,7 @@ export const certificationsData: Certification[] = [
     credentialUrl: 'https://www.udemy.com/certificate/UC-05032f73-2e2f-43b4-a21e-e52573336753/',
     credentialId: 'UC-05032f73-2e2f-43b4-a21e-e52573336753',
     skills: ['Canva', 'Graphic Design', 'Video Editing'],
-    imageUrl: '/assets/certificates/canva-design.png',
+    imageUrl: '/assets/certificates/canva-design.webp',
   },
   {
     id: 'ai-for-good',
@@ -54,7 +54,7 @@ export const certificationsData: Certification[] = [
     date: 'Aug 2025',
     category: 'Hackathons',
     skills: ['Django', 'Teamwork', 'AI', 'Python'],
-    imageUrl: '/assets/certificates/ai-for-good.png',
+    imageUrl: '/assets/certificates/ai-for-good.webp',
     description: 'Participated in the AI for Good Hackathon 2025, Hyderabad.',
   },
   {
@@ -65,7 +65,7 @@ export const certificationsData: Certification[] = [
     category: 'AI / ML',
     credentialId: '8538266',
     skills: ['Generative AI', 'LLMs'],
-    imageUrl: '/assets/certificates/intro-genai.png',
+    imageUrl: '/assets/certificates/intro-genai.webp',
   },
   {
     id: 'ds-ml-workshop',
@@ -74,7 +74,7 @@ export const certificationsData: Certification[] = [
     date: 'Apr 2025',
     category: 'AI / ML',
     skills: ['Data Science', 'Machine Learning'],
-    imageUrl: '/assets/certificates/ds-ml-workshop.png',
+    imageUrl: '/assets/certificates/ds-ml-workshop.webp',
   },
   {
     id: 'internship-ai',
@@ -84,7 +84,7 @@ export const certificationsData: Certification[] = [
     category: 'AI / ML',
     credentialId: 'TSPIN24_609989',
     skills: ['OpenCV', 'Python', 'Computer Vision'],
-    imageUrl: '/assets/certificates/internship-ai.png',
+    imageUrl: '/assets/certificates/internship-ai.webp',
     description: 'Project: Human Pose Estimation.',
   },
   {
@@ -94,7 +94,7 @@ export const certificationsData: Certification[] = [
     date: 'Mar 2025',
     category: 'AI / ML',
     skills: ['Artificial Intelligence', 'Data Analytics', 'Green Skills'],
-    imageUrl: '/assets/certificates/internship-ai-data.png',
+    imageUrl: '/assets/certificates/internship-ai-data.webp',
     description: 'Focus on AI & Data Analytics with Green Skills.',
   },
   {
@@ -104,7 +104,7 @@ export const certificationsData: Certification[] = [
     date: 'Jan 2025',
     category: 'Hackathons',
     skills: ['Google Technologies', 'Problem Solving'],
-    imageUrl: '/assets/certificates/solution-challenge.png',
+    imageUrl: '/assets/certificates/solution-challenge.webp',
     description: "Developed Athelet connection and netwroking platform to connect athelets with each other and provide them with fitness related information and connect them with coaches and trainers.",
   },
   {
@@ -116,7 +116,7 @@ export const certificationsData: Certification[] = [
     credentialUrl: 'https://verify.letsupgrade.in/certificate/LUEPPOCT124822',
     credentialId: 'LUEPPOCT124822',
     skills: ['Interview Prep', 'Job Placements'],
-    imageUrl: '/assets/certificates/placement-prep.png',
+    imageUrl: '/assets/certificates/placement-prep.webp',
   },
   {
     id: 'gen-ai-study-jam',
@@ -125,6 +125,6 @@ export const certificationsData: Certification[] = [
     date: 'Sep 2024',
     category: 'AI / ML',
     skills: ['Generative AI', 'Prototyping'],
-    imageUrl: '/assets/certificates/gen-ai-study-jam.png',
+    imageUrl: '/assets/certificates/gen-ai-study-jam.webp',
   },
 ];

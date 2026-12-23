@@ -54,17 +54,15 @@ const TerminalView = () => {
 @@@@@@@@@@@@@@@@@@@@<span style="color:var(--prompt);">#*++*%</span>@@<span style="color:var(--prompt);">*</span><span style="color:var(--output);">===+</span><span style="color:var(--prompt);">%</span>@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@<span style="color:var(--prompt);">%##</span>@@@<span style="color:var(--prompt);">%</span><span style="color:var(--output);">====</span><span style="color:var(--prompt);">*</span>@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@<span style="color:var(--prompt);">%####</span>@@@@@@@@@@@@@@@@@@@@@@@@@@@`,
-          info: function () {
-            return [
+          info: (): Array<{ key: string; value: string }> => [
                 { key: "Host", value: `side_end.dev` },
-                { key: "Focus", value: this.title },
+                { key: "Focus", value: USER_DATA.title },
                 { key: "OS", value: "Web Browser" },
                 { key: "Shell", value: "zsh" },
                 { key: "Theme", value: 'default' },
                 { key: "Email", value: `<a href="mailto:nikunjnehu@gmail.com">nikunjnehu@gmail.com</a>` },
                 { key: "GitHub", value: `<a href="https://github.com/markstone111" target="_self">markstone111</a>` }
-            ];
-          }
+            ]
         },
         banner: `
           <pre>
@@ -93,7 +91,7 @@ const TerminalView = () => {
       let historyIndex = -1;
       const currentTheme = 'default';
 
-      const commands: Record<string, (args: string[]) => string> = {
+      const commands: Record<string, (args?: string[]) => string> = {
         help: () => `
           <div class="output-table">
               <div class="table-row"><div class="table-col-1"><a data-command="help">help</a></div><div class="table-col-2">Show this help message</div></div>
@@ -118,7 +116,7 @@ const TerminalView = () => {
         socials: () => commands.contact(),
         banner: () => USER_DATA.banner,
         neofetch: () => {
-          const infoHtml = USER_DATA.neofetch.info().map(item => `<div class="nf-key">${item.key}:</div><div>${item.value}</div>`).join('');
+          const infoHtml = USER_DATA.neofetch.info().map((item) => `<div class="nf-key">${item.key}:</div><div>${item.value}</div>`).join('');
           return `
           <div class="neofetch-container">
               <div class="neofetch-logo">${USER_DATA.neofetch.art}</div>
@@ -200,7 +198,7 @@ const TerminalView = () => {
       };
 
       const escapeHtml = (str: string) => {
-        return str.replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">");
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       };
 
       // Event handlers are now named functions
@@ -271,7 +269,7 @@ const TerminalView = () => {
     // Return the cleanup function to be run by React
     return () => {
       document.body.style.overflow = 'auto';
-      cleanup();
+      cleanup?.();
     };
   }, [navigate]);
 
