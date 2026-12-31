@@ -24,7 +24,11 @@ export default function DevelopersPage() {
                 curl -X GET https://nikunjmaheshwari.in/api/projects<br /><br />
                 
                 <span className="text-green-400"># Fetch all projects in Markdown format (Content Negotiation)</span><br />
-                curl -H "Accept: text/markdown" https://nikunjmaheshwari.in/api/projects
+                curl -H "Accept: text/markdown" https://nikunjmaheshwari.in/api/projects<br /><br />
+
+                <span className="text-green-400"># Fetch live GitHub telemetry (JSON or Markdown)</span><br />
+                curl -X GET https://nikunjmaheshwari.in/api/github<br />
+                curl -H "Accept: text/markdown" https://nikunjmaheshwari.in/api/github
               </code>
             </div>
           </div>

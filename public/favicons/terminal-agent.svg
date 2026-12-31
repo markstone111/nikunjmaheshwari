@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b1015"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Terminal prompt >_ -->
+  <path d="M12 20L24 30L12 40" fill="none" stroke="#4ade80" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="23" y1="43" x2="34" y2="43" stroke="#4ade80" stroke-width="4.5" stroke-linecap="square"/>
+  <!-- Branching agent hub & satellite nodes -->
+  <line x1="34" y1="30" x2="42" y2="30" stroke="#4ade80" stroke-width="3.5"/>
+  <line x1="42" y1="30" x2="50" y2="19" stroke="#4ade80" stroke-width="3"/>
+  <line x1="42" y1="30" x2="53" y2="32" stroke="#4ade80" stroke-width="3"/>
+  <line x1="42" y1="30" x2="46" y2="44" stroke="#4ade80" stroke-width="3"/>
+  <circle cx="42" cy="30" r="6" fill="#0b1015" stroke="#4ade80" stroke-width="3.5"/>
+  <circle cx="51" cy="18" r="3.2" fill="#4ade80"/>
+  <circle cx="53.5" cy="32" r="3.2" fill="#4ade80"/>
+  <circle cx="46" cy="45" r="3.2" fill="#4ade80"/>
+</svg>

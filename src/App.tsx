@@ -4,12 +4,14 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import GitHubStats from './components/GitHubStats';
 import Contact from './components/Contact';
 import Blogs from './components/Blogs';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import ScrollIndicators from './components/ScrollIndicators';
+import { useRouteMetadata } from './hooks/useRouteMetadata';
 
 // Code-split sub-routes to keep initial Home bundle lean
 const TerminalPage = lazy(() => import('./pages/TerminalPage'));
@@ -25,7 +27,13 @@ const DevelopersPage = lazy(() => import('./pages/DevelopersPage'));
 const CertificationsPage = lazy(() => import('./pages/CertificationsPage'));
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
 const BeyondIdePage = lazy(() => import('./pages/BeyondIdePage'));
+const ResumePage = lazy(() => import('./pages/ResumePage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+function RouteMetaManager() {
+  useRouteMetadata();
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -53,6 +61,7 @@ function HomePage() {
       <About />
       <Experience />
       <Projects />
+      <GitHubStats />
       <Blogs />
       <Contact />
     </>
@@ -61,12 +70,13 @@ function HomePage() {
 
 function App() {
   const location = useLocation();
-  const hideFooterRoutes = ['/terminal', '/tars'];
+  const hideFooterRoutes = ['/terminal', '/tars', '/resume'];
   const shouldShowFooter = !hideFooterRoutes.includes(location.pathname);
 
   return (
     <div className="min-h-screen bg-brutal-bg dark:bg-tars-board flex flex-col selection:bg-brutal-green selection:text-black">
       <ScrollToTop />
+      <RouteMetaManager />
       {/* Global Navigation (Top Navbar at top, docked capsule when scrolled) */}
       <Navbar />
       <CommandPalette />
@@ -90,6 +100,7 @@ function App() {
             <Route path="/certifications" element={<CertificationsPage />} />
             <Route path="/experience" element={<ExperiencePage />} />
             <Route path="/beyond_ide" element={<BeyondIdePage />} />
+            <Route path="/resume" element={<ResumePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

@@ -13,6 +13,9 @@ export interface Project {
   techStack: string[];
   backgroundColor: string; // Tailwind class like 'bg-brutal-blue'
   imageUrl: string;
+  /** Optional 10-15s muted MP4/WebM demo clip (e.g. '/assets/demos/kasunwai.mp4') */
+  demoVideoUrl?: string;
+  demoPosterUrl?: string;
   liveLink?: string;
   githubLink?: string;
   architecture?: ProjectArchitecture;

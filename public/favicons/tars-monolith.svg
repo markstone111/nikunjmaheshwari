@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b1015"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Left monolith slab with cutout -->
+  <path d="M15 11H29V24H23V42H29V53H15V11Z" fill="#4ade80"/>
+  <!-- Right monolith slab with optical aperture -->
+  <path d="M35 11H49V53H35V37H41V27H35V11Z" fill="#4ade80"/>
+  <!-- Optical aperture eye -->
+  <circle cx="42.5" cy="19" r="3.4" fill="#0b1015"/>
+  <circle cx="42.5" cy="19" r="1.4" fill="#4ade80"/>
+  <!-- Center joining bar -->
+  <rect x="28" y="34" width="8" height="19" fill="#4ade80"/>
+</svg>

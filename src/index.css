@@ -55,3 +55,39 @@
     display: none;
   }
 }
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  header.fixed,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  main {
+    min-height: 0 !important;
+  }
+
+  .resume-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none;
+  }
+}

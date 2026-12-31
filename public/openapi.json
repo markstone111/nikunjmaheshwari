@@ -30,6 +30,21 @@
           }
         }
       }
+    },
+    "/api/github": {
+      "get": {
+        "operationId": "getGitHubStats",
+        "summary": "Get live GitHub telemetry",
+        "description": "Retrieves live GitHub profile metrics, stars, push/contribution streak, 12-week heatmap, top languages, and pinned/flagship repositories for @markstone111. Supports application/json or text/markdown.",
+        "responses": {
+          "200": {
+            "description": "Live GitHub telemetry payload."
+          },
+          "502": {
+            "description": "Upstream GitHub API error."
+          }
+        }
+      }
     }
   },
   "components": {

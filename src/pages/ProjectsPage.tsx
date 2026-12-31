@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { projectsData, Project } from '../data/projects';
+import ProjectDemoLoop from '../components/ProjectDemoLoop';
 import {
   ExternalLink,
   Github,
@@ -12,6 +13,8 @@ import {
   Bot,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const FLAGSHIP_LOOP_IDS = new Set(['kasunwai', 'civic-resolve', 'pomniter', 'satya']);
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,31 +41,12 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       className="relative flex flex-col gap-8 mb-28 w-full"
     >
       <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16 w-full">
-        {/* LEFT: Image Container with 3D Hover Offset */}
-        <div
-          className={`w-full lg:w-1/2 relative group ${project.liveLink ? 'cursor-pointer' : ''}`}
-          onClick={() => project.liveLink && window.open(project.liveLink, '_blank')}
-        >
-          {/* Background brutalist shadow block */}
-          <div
-            className={`absolute inset-0 ${project.backgroundColor} border-4 border-black rounded-lg shadow-brutal translate-x-2 translate-y-2 lg:translate-x-4 lg:translate-y-4`}
+        {/* LEFT: Image / 12s Flow Loop / MP4 Demo Container with 3D Hover Offset */}
+        <div className="w-full lg:w-1/2 group">
+          <ProjectDemoLoop
+            project={project}
+            isFlagship={FLAGSHIP_LOOP_IDS.has(project.id)}
           />
-
-          {/* Foreground Image */}
-          <div className="relative border-4 border-black rounded-none shadow-brutal overflow-hidden bg-white z-10 transition-transform duration-300 ease-out group-hover:translate-x-[-8px] group-hover:translate-y-[-8px]">
-            <img
-              src={project.imageUrl}
-              alt={project.name}
-              className="w-full h-[300px] sm:h-[400px] object-contain bg-white dark:bg-tars-board group-hover:scale-[1.02] transition-transform duration-500"
-            />
-            {project.liveLink && (
-              <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
-                <span className="text-white font-black text-2xl tracking-widest border-2 border-white px-6 py-2 uppercase bg-black/40">
-                  View Live
-                </span>
-              </div>
-            )}
-          </div>
         </div>
 
         {/* RIGHT: Text Content */}
