@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b1015"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Left stroke + diagonal in brutal green -->
+  <path d="M16 50V14H25L44 43V50H37L24 29V50H16Z" fill="#4ade80"/>
+  <!-- Right vertical stroke in crisp white -->
+  <rect x="40" y="14" width="8" height="36" fill="#ffffff"/>
+  <!-- Crisp terminal node dot -->
+  <circle cx="30" cy="46" r="4.5" fill="#4ade80"/>
+</svg>

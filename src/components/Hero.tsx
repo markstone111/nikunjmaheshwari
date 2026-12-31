@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 
 const Hero = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -118,14 +118,12 @@ const Hero = () => {
             >
               Connect
             </a>
-            <a 
-              href="https://drive.google.com/file/d/1D--DFjIA2_KUhsAAtP9jfRqZZqohmiJT/view"
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <Link 
+              to="/resume" 
               className="brutal-btn bg-brutal-yellow text-black px-6 sm:px-7 py-2.5 sm:py-3 text-base sm:text-lg border-2 border-black font-black tracking-wide text-center"
             >
               Resume
-            </a>
+            </Link>
           </motion.div>
 
           {/* Social Links Row */}

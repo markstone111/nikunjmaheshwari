@@ -77,6 +77,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Nikunj Maheshwari. Built with Brutalism.
           </span>
           <div className="flex flex-wrap gap-4 font-bold text-sm md:text-base text-black dark:text-white">
+            <a href="/resume" className="hover:text-brutal-green transition-colors">Resume</a>
             <a href="/beyond_ide" className="hover:text-brutal-green transition-colors">Beyond IDE</a>
             <a href="/developers" className="hover:text-brutal-green transition-colors">Developers/API</a>
             <a href="/about" className="hover:text-brutal-green transition-colors">About</a>

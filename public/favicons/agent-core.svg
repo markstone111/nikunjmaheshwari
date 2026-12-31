@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b1015"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Green hexagon outer frame -->
+  <polygon points="32,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5" fill="none" stroke="#4ade80" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Spokes from center core -->
+  <line x1="32" y1="32" x2="32" y2="11" stroke="#4ade80" stroke-width="3"/>
+  <line x1="32" y1="32" x2="14" y2="42.5" stroke="#4ade80" stroke-width="3"/>
+  <line x1="32" y1="32" x2="50" y2="42.5" stroke="#4ade80" stroke-width="3"/>
+  <!-- Inner solid green core hexagon -->
+  <polygon points="32,21.5 41,26.8 41,37.2 32,42.5 23,37.2 23,26.8" fill="#4ade80"/>
+  <!-- 3 white satellite nodes -->
+  <circle cx="32" cy="11" r="5" fill="#ffffff"/>
+  <circle cx="14" cy="42.5" r="5" fill="#ffffff"/>
+  <circle cx="50" cy="42.5" r="5" fill="#ffffff"/>
+</svg>

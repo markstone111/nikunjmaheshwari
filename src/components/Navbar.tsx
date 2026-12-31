@@ -14,6 +14,7 @@ import {
   Search,
   Briefcase,
   Camera,
+  FileText,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -42,6 +43,7 @@ export const dockItems = [
   { icon: Award, label: 'Certifications', path: '/certifications' },
   { icon: Camera, label: 'Beyond IDE', path: '/beyond_ide' },
   { icon: Bot, label: 'T.A.R.S', path: '/tars' },
+  { icon: FileText, label: 'Resume', path: '/resume' },
   { icon: Terminal, label: 'Terminal', path: '/terminal' },
   { icon: Mail, label: 'Contact', path: '/#contact', isHash: true },
 ];
@@ -114,7 +116,7 @@ export default function Navbar() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -80, opacity: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="fixed top-0 left-0 right-0 z-50 bg-[#f4f4f0]/95 dark:bg-[#171717]/95 backdrop-blur-md border-b-3 border-black transition-colors duration-300"
+            className="no-print fixed top-0 left-0 right-0 z-50 bg-[#f4f4f0]/95 dark:bg-[#171717]/95 backdrop-blur-md border-b-3 border-black transition-colors duration-300"
           >
             <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4">
               {/* LEFT TRACK: Brand Logo */}
@@ -203,7 +205,7 @@ export default function Navbar() {
       {/* ============================================================== */}
       <AnimatePresence>
         {isScrolled && (
-          <div className="hidden lg:block fixed left-5 top-1/2 -translate-y-1/2 z-50">
+          <div className="no-print hidden lg:block fixed left-5 top-1/2 -translate-y-1/2 z-50">
             <motion.nav
               key="side-dock-navbar"
               initial={{ opacity: 0, x: -48, scale: 0.92 }}
@@ -252,7 +254,7 @@ export default function Navbar() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-4 right-4 z-[60] flex items-center gap-2"
+            className="no-print fixed top-4 right-4 z-[60] flex items-center gap-2"
           >
             <ThemeToggle size={18} className="p-2.5 bg-black dark:bg-brutal-green text-white dark:text-black shadow-brutal" />
             <button

@@ -22,7 +22,11 @@ Our public REST API supports content negotiation. If you request `Accept: text/m
 **GET /api/projects**
 Retrieves the list of featured projects by Nikunj Maheshwari.
 
+**GET /api/github**
+Retrieves live GitHub telemetry (public repos, total stars, active streak, 12-week heatmap, top languages, and pinned/flagship repositories) for `@markstone111`.
+
 ## Trust Pages
+- [Resume](/resume)
 - [About](/about)
 - [Contact](/contact)
 - [Privacy Policy](/privacy)
